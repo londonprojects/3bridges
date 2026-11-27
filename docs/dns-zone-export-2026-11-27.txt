@@ -1,0 +1,7 @@
+;; Cloudflare zone export for 3bridges.org.uk, taken 2026-11-27 22:11 before switching to GitHub Pages
+;; Zone id 3d6add407ce5c8880b92e574c9510275 (account: Wjw022@hotmail.com's Account)
+3bridges.org.uk	3600	IN	SOA	carmelo.ns.cloudflare.com. dns.cloudflare.com. 2054748406 10000 2400 604800 3600
+3bridges.org.uk.	86400	IN	NS	carmelo.ns.cloudflare.com.
+3bridges.org.uk.	86400	IN	NS	maleah.ns.cloudflare.com.
+3bridges.org.uk.	1	IN	A	185.230.63.107 ; cf_tags=cf-proxied:false
+www.3bridges.org.uk.	1	IN	CNAME	pointing.wixdns.net. ; cf_tags=cf-proxied:false
