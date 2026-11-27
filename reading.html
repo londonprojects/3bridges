@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Together — FTL</title>
+<meta name="description" content="Free online reading groups and exercise guidance with FTL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="pages.css?v=1">
+</head>
+<body data-page="reading">
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero page-hero-split">
+    <div class="wrap hero-split">
+      <div>
+        <p class="eyebrow">Online Reading Together</p>
+        <h1>A book read alone brings knowledge. <em>Read together, it may change a life.</em></h1>
+        <p class="page-lede">This is more than reading aloud. It is a journey of companionship, shared reflection and growth. Every session is free and online — all you need is a quiet half hour.</p>
+        <a href="#sessions" class="btn btn-primary">See upcoming sessions</a>
+      </div>
+      <div class="growth-visual" aria-hidden="true">
+        <div class="circle">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <div class="circle-book">書</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sessions" id="sessions">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Upcoming sessions</p>
+        <h2>Join us this week</h2>
+        <p class="section-sub">All times are UK time. After you sign up, we’ll send you the link to join.</p>
+      </header>
+      <div class="session-list" id="session-list"></div>
+      <div class="group-card">
+        <div>
+          <p class="session-kind">Group messages</p>
+          <h3>Reading <em>Zhuan Falun</em> (2018 English Edition)</h3>
+          <p>A public group for readers to share reflections between sessions.</p>
+        </div>
+        <a class="btn btn-outline" href="https://www.3bridges.org.uk/blank-1">Join the group</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three simple steps</h2>
+      </header>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>Choose a session</h3><p>Morning or evening, reading or exercises — pick whatever fits your week.</p></li>
+        <li><span class="step-n">2</span><h3>Sign up</h3><p>Register on the session page. It’s free, and we’ll send you the link to join.</p></li>
+        <li><span class="step-n">3</span><h3>Read together</h3><p>Take turns reading aloud, share what stood out, and grow alongside others.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="listing listing-tight">
+    <div class="wrap">
+      <header class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">Begin the journey</p>
+          <h2>Inner growth reflections</h2>
+        </div>
+        <a href="works.html?c=growth" class="link-arrow">See all</a>
+      </header>
+      <div class="post-grid post-grid-3" id="growth"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+  // Weekly sessions. Times are UK local time; the next date is worked out each time the page loads.
+  (function () {
+    const JOIN = 'https://www.3bridges.org.uk/blank-1';
+    const SESSIONS = [
+      { day: 0, start: '17:00', end: '17:30', kind: 'Exercise guidance · Every Sunday', title: 'Free Online Falun Gong Exercise Guidance', where: 'Online — link sent after sign-up' },
+      { day: 3, start: '06:45', end: '07:45', kind: 'Reading group · Every Wednesday morning', title: 'Zhuan Falun Reading Group — 2018 English Edition', where: 'Online' },
+      { day: 3, start: '20:00', end: '20:30', kind: 'Exercise guidance · Every Wednesday', title: 'Free Online Falun Gong Exercise Guidance', where: 'Online — link sent after sign-up' },
+      { day: 3, start: '20:30', end: '21:30', kind: 'Reading group · Every Wednesday evening', title: 'Zhuan Falun Reading Group — 2018 English Edition', where: 'Online' },
+    ];
+    const { esc } = window.SITE;
+    // Current date and time in London, regardless of the visitor's own time zone.
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const today = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day));
+    const nowMin = +parts.hour * 60 + +parts.minute;
+    const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+
+    const upcoming = SESSIONS.map((s) => {
+      let add = (s.day - today.getUTCDay() + 7) % 7;
+      if (add === 0 && nowMin >= toMin(s.end)) add = 7; // already finished today
+      const date = new Date(today.getTime() + add * 86400000);
+      const live = add === 0 && nowMin >= toMin(s.start);
+      return { ...s, date, add, live };
+    }).sort((a, b) => a.date - b.date || toMin(a.start) - toMin(b.start));
+
+    const fmt = (d, o) => d.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+    document.getElementById('session-list').innerHTML = upcoming.map((s) => {
+      const when = s.live ? 'Happening now' : s.add === 0 ? 'Today' : s.add === 1 ? 'Tomorrow' : '';
+      return `
+        <article class="session">
+          <div class="session-date"><span class="d">${fmt(s.date, { day: '2-digit' })}</span><span class="m">${fmt(s.date, { month: 'short' })}</span><span class="w">${fmt(s.date, { weekday: 'short' })}</span></div>
+          <div class="session-info">
+            <p class="session-kind">${esc(s.kind)}${when ? ` · <span class="session-soon">${when}</span>` : ''}</p>
+            <h3>${esc(s.title)}</h3>
+            <p class="meta">${s.start} – ${s.end} UK time · ${esc(s.where)}</p>
+          </div>
+          <a class="btn btn-primary" href="${JOIN}">Join now</a>
+        </article>`;
+    }).join('');
+  })();
+</script>
+<script>
+  (function () {
+    const { data, card, clean } = window.SITE;
+    const seen = new Set();
+    const list = data.posts.filter((p) => p.cats.includes('growth') && !seen.has(clean(p.title)) && seen.add(clean(p.title))).slice(0, 6);
+    document.getElementById('growth').innerHTML = list.map((p) => card(p, { cat: 'growth', desc: false })).join('');
+  })();
+</script>
+</body>
+</html>

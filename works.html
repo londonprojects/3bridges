@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Works — FTL</title>
+<meta name="description" content="Videos, stories, books, health and inner growth from Fang Tianliang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="pages.css?v=1">
+</head>
+<body data-page="works">
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero" id="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="hero-eyebrow">Our Works</p>
+      <h1 id="hero-title">Everything we make, <em>in one place.</em></h1>
+      <p class="page-lede" id="hero-lede">Videos, stories, books and reflections on health and inner growth — reinterpreting news, technology, history and life through the lens of civilizational reflection.</p>
+    </div>
+  </section>
+
+  <section class="listing">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="chips" role="tablist" aria-label="Filter by category"></div>
+        <label class="search">
+          <span class="sr-only">Search posts</span>
+          <input id="q" type="search" placeholder="Search titles and summaries">
+        </label>
+      </div>
+      <p class="result-count" id="count" aria-live="polite"></p>
+      <div class="post-grid" id="grid"></div>
+      <div class="more-wrap"><button class="btn btn-outline" id="more" hidden>Show more</button></div>
+      <p class="empty" id="empty" hidden>Nothing matches that search yet. Try another word, or <a href="works.html">see everything</a>.</p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  const { esc, data, card } = window.SITE;
+  const INTROS = {
+    watch:   { n: '01', t: 'News records the present. <em>Reflection reveals the future.</em>', l: 'Every day, the world gives us news. FTL asks what lies behind it — what it reveals about human nature, and what it tells us about civilization.' },
+    stories: { n: '02', t: 'Real stories. Real lives. <em>Timeless lessons.</em>', l: 'Listen to the experiences of others, reflect on their choices, and discover new perspectives on your own life.' },
+    books:   { n: '03', t: 'Books invite us to look <em>beyond the headlines.</em>', l: 'Through history, human stories and traditional wisdom, we explore modern civilization and life’s deeper questions.' },
+    health:  { n: '04', t: 'Health is not just the <em>absence of disease.</em>', l: 'Modern medicine treats illness. Traditional wisdom explores the balance of body, mind and life. Here, we bring both perspectives together.' },
+    growth:  { n: '05', t: 'One book. A circle of readers. <em>A shared journey.</em>', l: 'A book read alone can bring knowledge. Read together, it may change a life.' },
+  };
+  const MAIN = ['watch', 'stories', 'books', 'health', 'growth'];
+  const params = new URLSearchParams(location.search);
+  let cat = params.get('c') || 'all';
+  let q = params.get('q') || '';
+  let shown = 12;
+
+  const counts = {};
+  data.posts.forEach((p) => p.cats.forEach((c) => (counts[c] = (counts[c] || 0) + 1)));
+  const cats = data.cats.filter((c) => counts[c.key]);
+  const ordered = [...cats.filter((c) => MAIN.includes(c.key)), ...cats.filter((c) => !MAIN.includes(c.key))];
+
+  const chips = document.getElementById('chips');
+  chips.innerHTML = `<button role="tab" data-c="all">All <span>${data.posts.length}</span></button>` +
+    ordered.map((c) => `<button role="tab" data-c="${c.key}">${esc(c.name)} <span>${counts[c.key]}</span></button>`).join('');
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    cat = b.dataset.c; shown = 12; render(true);
+  });
+  const input = document.getElementById('q');
+  input.value = q;
+  input.addEventListener('input', () => { q = input.value; shown = 12; render(true); });
+  document.getElementById('more').addEventListener('click', () => { shown += 12; render(); });
+
+  function hero() {
+    const i = INTROS[cat];
+    const page = cat === 'health' ? 'health' : 'works';
+    document.querySelectorAll('.nav a').forEach((a) => a.removeAttribute('aria-current'));
+    const navLink = document.querySelector(`.nav a[href="${page === 'health' ? 'works.html?c=health' : 'works.html'}"]`);
+    if (navLink) navLink.setAttribute('aria-current', 'page');
+    const name = cat === 'all' ? 'Our Works' : window.SITE.catName(cat);
+    document.title = name + ' — FTL';
+    document.getElementById('hero').classList.toggle('page-hero-dark', cat === 'stories');
+    if (i) {
+      document.getElementById('hero-eyebrow').innerHTML = `<span class="num">${i.n}</span> ${esc(name)}`;
+      document.getElementById('hero-title').innerHTML = i.t;
+      document.getElementById('hero-lede').textContent = i.l;
+    } else {
+      document.getElementById('hero-eyebrow').textContent = cat === 'all' ? 'Our Works' : 'Our Works · ' + name;
+      document.getElementById('hero-title').innerHTML = cat === 'all' ? 'Everything we make, <em>in one place.</em>' : esc(name);
+      document.getElementById('hero-lede').textContent = cat === 'all'
+        ? 'Videos, stories, books and reflections on health and inner growth — reinterpreting news, technology, history and life through the lens of civilizational reflection.'
+        : `${counts[cat] || 0} pieces in this collection.`;
+    }
+  }
+
+  function render(pushUrl) {
+    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', b.dataset.c === cat));
+    hero();
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = data.posts.filter((p) => (cat === 'all' || p.cats.includes(cat)) &&
+      words.every((w) => (p.title + ' ' + p.desc).toLowerCase().includes(w)));
+    const leadIdx = q ? -1 : list.findIndex((p) => p.img && !(p.ih > p.iw));
+    if (leadIdx > 0) list.unshift(list.splice(leadIdx, 1)[0]);
+    document.getElementById('grid').innerHTML = list.slice(0, shown).map((p, i) =>
+      card(p, { cat: cat === 'all' ? null : cat }).replace('class="card post-card"', `class="card post-card${i === 0 && !q ? ' post-card-lead' : ''}"`)).join('');
+    document.getElementById('count').textContent = `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
+    document.getElementById('more').hidden = list.length <= shown;
+    document.getElementById('empty').hidden = list.length > 0;
+    if (pushUrl) {
+      const u = new URL(location.href);
+      cat === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', cat);
+      q ? u.searchParams.set('q', q) : u.searchParams.delete('q');
+      history.replaceState(null, '', u);
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

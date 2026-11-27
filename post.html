@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTL — For Truth &amp; Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="pages.css?v=1">
+</head>
+<body data-page="works">
+<div id="site-header"></div>
+
+<main id="main">
+  <article class="article" id="article"></article>
+  <section class="related" id="related-wrap" hidden>
+    <div class="wrap">
+      <header class="section-head related-head">
+        <p class="eyebrow">Keep exploring</p>
+        <h2 id="related-title">More like this</h2>
+      </header>
+      <div class="post-grid post-grid-3" id="related"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  const { esc, clean, data, catName, readMeta, thumb, card } = window.SITE;
+  const slug = new URLSearchParams(location.search).get('p');
+  const dec = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  const p = data.posts.find((x) => x.slug === slug || dec(x.slug) === slug);
+  const el = document.getElementById('article');
+
+  if (!p) {
+    el.innerHTML = `<div class="wrap narrow not-found">
+      <p class="eyebrow">Not found</p>
+      <h1>We couldn’t find that piece.</h1>
+      <p>It may have moved. <a href="works.html">Browse all our works</a>.</p></div>`;
+    return;
+  }
+
+  const title = window.SITE.niceTitle(p.title);
+  document.title = title + ' — FTL';
+  const primary = ['watch', 'stories', 'books', 'health', 'growth'].find((c) => p.cats.includes(c)) || p.cats[0];
+  if (primary === 'health') {
+    document.querySelectorAll('.nav a').forEach((a) => a.removeAttribute('aria-current'));
+    const h = document.querySelector('.nav a[href="works.html?c=health"]');
+    if (h) h.setAttribute('aria-current', 'page');
+  }
+
+  const big = thumb(p, 1600, 900);
+  const media = p.video
+    ? `<div class="player"><video controls preload="metadata" playsinline ${big ? `poster="${esc(big)}"` : ''}>
+         <source src="${esc(p.video)}" type="video/mp4">
+         <source src="${esc(p.video.replace('/720p/', '/1080p/'))}" type="video/mp4">
+       </video></div>`
+    : '';
+
+  // Portrait images (book covers) sit beside the title instead of as a wide banner.
+  const portrait = !p.video && p.img && p.ih > p.iw;
+
+  const lede = (d) => {
+    d = clean(d);
+    if (d.length <= 260) return d;
+    const cut = d.slice(0, 260);
+    const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+    return end > 80 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
+  };
+  // Strip Wix boilerplate: "Updated:" stamps, author lines, tag lists, internal series codes.
+  const tagsAt = p.body.findIndex(([t, x]) => /^tags:?$/i.test(x));
+  const body = (tagsAt >= 0 ? p.body.slice(0, tagsAt) : p.body)
+    .filter(([t, x]) => !/^updated:/i.test(x) && !/^fang\s*tianliang$/i.test(x))
+    .map(([t, x]) => [t, x.replace(/^(L\d\s*)?(BK|IG|HW|US|HJ\s*V)\s*\d+\s*[:|\-–]?\s*/i, '')])
+    .filter(([t, x]) => x.length > 1);
+  let firstPara = true;
+  const bodyHtml = body.map(([t, x]) => {
+    if (t === 'h2' || t === 'h3') return `<h2>${esc(x)}</h2>`;
+    if (t === 'li') return `<p class="li">${esc(x)}</p>`;
+    if (t === 'blockquote') return `<blockquote>${esc(x)}</blockquote>`;
+    const cls = firstPara && x.length > 60 ? ' class="dropcap"' : '';
+    if (cls) firstPara = false;
+    return `<p${cls}>${esc(x)}</p>`;
+  }).join('');
+
+  el.innerHTML = `
+    <header class="article-head ${portrait ? 'with-cover' : ''}">
+      <div class="wrap ${portrait ? 'article-head-grid' : 'narrow'}">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="works.html">Our Works</a><span>/</span><a href="works.html?c=${esc(primary)}">${esc(catName(primary))}</a>
+          </nav>
+          <h1>${esc(title)}</h1>
+          ${p.desc ? `<p class="article-lede">${esc(lede(p.desc))}</p>` : ''}
+          <div class="byline">
+            <img class="brand-logo" src="https://static.wixstatic.com/media/16332d_e318309eb0ee47c494a47f183ec9ebac~mv2.jpg/v1/fill/w_96,h_96,al_c,q_85/logo.jpg" alt="">
+            <div><strong>Fang Tianliang</strong><span>${esc(readMeta(p))}</span></div>
+          </div>
+          <div class="tags">${p.cats.map((c) => `<a href="works.html?c=${esc(c)}">${esc(catName(c))}</a>`).join('')}</div>
+        </div>
+        ${portrait ? `<div class="article-cover"><img src="${esc(p.img.replace('w_1200,h_675', 'w_640,h_960'))}" alt="Cover of ${esc(title)}"></div>` : ''}
+      </div>
+    </header>
+    ${p.video ? `<div class="wrap media-wrap">${media}</div>`
+      : (!portrait && big ? `<div class="wrap media-wrap"><img class="article-image" src="${esc(big)}" alt=""></div>` : '')}
+    <div class="wrap narrow article-body">
+      ${bodyHtml || ''}
+      ${body.length >= 60 ? '<p class="continue">This is the opening of a longer piece.</p>' : ''}
+      <div class="source-box">
+        <p>${p.video ? 'Watch, comment and share' : 'Read the full piece, comment and share'} on the FTL site.</p>
+        <a class="btn btn-primary" href="https://www.3bridges.org.uk/post/${esc(p.slug)}">Open original post</a>
+      </div>
+    </div>`;
+
+  // Related: same primary category, newest first, excluding this one and duplicates by title.
+  const seen = new Set([clean(p.title)]);
+  const related = data.posts.filter((x) => x.slug !== p.slug && x.cats.includes(primary) && !seen.has(clean(x.title)) && seen.add(clean(x.title))).slice(0, 3);
+  if (related.length) {
+    document.getElementById('related-title').textContent = 'More in ' + catName(primary);
+    document.getElementById('related').innerHTML = related.map((x) => card(x, { cat: primary, desc: false })).join('');
+    document.getElementById('related-wrap').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
