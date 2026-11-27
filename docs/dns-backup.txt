@@ -1,0 +1,7 @@
+# DNS backup for 3bridges.org.uk — taken 2026-11-27 22:04 UTC before moving to GitHub Pages
+# Nameservers: carmelo.ns.cloudflare.com. maleah.ns.cloudflare.com. 
+# Restore these to roll back to Wix:
+3bridges.org.uk.      A      185.230.63.107   (DNS only)
+www.3bridges.org.uk.  CNAME  pointing.wixdns.net.
+# No MX, TXT or AAAA records were present on the apex.
+# Note: read from public DNS; Cloudflare-only records (e.g. other subdomains) aren't visible here — export the zone from the Cloudflare dashboard for a full copy.

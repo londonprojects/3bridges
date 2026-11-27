@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
-<link rel="stylesheet" href="pages.css?v=1">
+<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="pages.css?v=2">
 </head>
 <body data-page="works">
 <div id="site-header"></div>
@@ -28,8 +28,8 @@
 
 <div id="site-footer"></div>
 
-<script src="data.js"></script>
-<script src="site.js"></script>
+<script src="data.js?v=2"></script>
+<script src="site.js?v=2"></script>
 <script>
 (function () {
   const { esc, clean, data, catName, readMeta, thumb, card } = window.SITE;
@@ -112,10 +112,6 @@
     <div class="wrap narrow article-body">
       ${bodyHtml || ''}
       ${body.length >= 60 ? '<p class="continue">This is the opening of a longer piece.</p>' : ''}
-      <div class="source-box">
-        <p>${p.video ? 'Watch, comment and share' : 'Read the full piece, comment and share'} on the FTL site.</p>
-        <a class="btn btn-primary" href="https://www.3bridges.org.uk/post/${esc(p.slug)}">Open original post</a>
-      </div>
     </div>`;
 
   // Related: same primary category, newest first, excluding this one and duplicates by title.

@@ -25,7 +25,6 @@
         <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav" class="nav">
           ${NAV.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}
-          <a href="https://www.3bridges.org.uk/" class="nav-login">Log in</a>
         </nav>
       </div>
     </header>`;
@@ -52,13 +51,6 @@
           <h4>Connect</h4>
           <a href="reading.html">Reading Together</a>
           <a href="membership.html">Membership</a>
-          <a href="https://www.theftl.org">theFTL.org</a>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <a href="https://www.3bridges.org.uk/">Privacy Policy</a>
-          <a href="https://www.3bridges.org.uk/">Copyright Notice</a>
-          <a href="https://www.3bridges.org.uk/">Terms of Use</a>
         </div>
       </div>
       <div class="wrap footer-base">© 2026 Fangtianliang</div>

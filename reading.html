@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
-<link rel="stylesheet" href="pages.css?v=1">
+<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="pages.css?v=2">
 </head>
 <body data-page="reading">
 <div id="site-header"></div>
@@ -37,7 +37,7 @@
       <header class="section-head">
         <p class="eyebrow">Upcoming sessions</p>
         <h2>Join us this week</h2>
-        <p class="section-sub">All times are UK time. After you sign up, we’ll send you the link to join.</p>
+        <p class="section-sub">All times are UK time. Online sign-up is moving to this new site and will open soon.</p>
       </header>
       <div class="session-list" id="session-list"></div>
       <div class="group-card">
@@ -46,7 +46,7 @@
           <h3>Reading <em>Zhuan Falun</em> (2018 English Edition)</h3>
           <p>A public group for readers to share reflections between sessions.</p>
         </div>
-        <a class="btn btn-outline" href="https://www.3bridges.org.uk/blank-1">Join the group</a>
+        <span class="btn btn-soon" aria-disabled="true">Group opening soon</span>
       </div>
     </div>
   </section>
@@ -59,7 +59,7 @@
       </header>
       <ol class="steps">
         <li><span class="step-n">1</span><h3>Choose a session</h3><p>Morning or evening, reading or exercises — pick whatever fits your week.</p></li>
-        <li><span class="step-n">2</span><h3>Sign up</h3><p>Register on the session page. It’s free, and we’ll send you the link to join.</p></li>
+        <li><span class="step-n">2</span><h3>Sign up</h3><p>Register for the session — it’s free — and you’ll receive the link to join.</p></li>
         <li><span class="step-n">3</span><h3>Read together</h3><p>Take turns reading aloud, share what stood out, and grow alongside others.</p></li>
       </ol>
     </div>
@@ -81,16 +81,15 @@
 
 <div id="site-footer"></div>
 
-<script src="data.js"></script>
-<script src="site.js"></script>
+<script src="data.js?v=2"></script>
+<script src="site.js?v=2"></script>
 <script>
   // Weekly sessions. Times are UK local time; the next date is worked out each time the page loads.
   (function () {
-    const JOIN = 'https://www.3bridges.org.uk/blank-1';
     const SESSIONS = [
-      { day: 0, start: '17:00', end: '17:30', kind: 'Exercise guidance · Every Sunday', title: 'Free Online Falun Gong Exercise Guidance', where: 'Online — link sent after sign-up' },
+      { day: 0, start: '17:00', end: '17:30', kind: 'Exercise guidance · Every Sunday', title: 'Free Online Falun Gong Exercise Guidance', where: 'Online' },
       { day: 3, start: '06:45', end: '07:45', kind: 'Reading group · Every Wednesday morning', title: 'Zhuan Falun Reading Group — 2018 English Edition', where: 'Online' },
-      { day: 3, start: '20:00', end: '20:30', kind: 'Exercise guidance · Every Wednesday', title: 'Free Online Falun Gong Exercise Guidance', where: 'Online — link sent after sign-up' },
+      { day: 3, start: '20:00', end: '20:30', kind: 'Exercise guidance · Every Wednesday', title: 'Free Online Falun Gong Exercise Guidance', where: 'Online' },
       { day: 3, start: '20:30', end: '21:30', kind: 'Reading group · Every Wednesday evening', title: 'Zhuan Falun Reading Group — 2018 English Edition', where: 'Online' },
     ];
     const { esc } = window.SITE;
@@ -121,7 +120,7 @@
             <h3>${esc(s.title)}</h3>
             <p class="meta">${s.start} – ${s.end} UK time · ${esc(s.where)}</p>
           </div>
-          <a class="btn btn-primary" href="${JOIN}">Join now</a>
+          <span class="btn btn-soon" aria-disabled="true">Sign-up opening soon</span>
         </article>`;
     }).join('');
   })();

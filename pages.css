@@ -196,3 +196,5 @@
   .article-body p { font-size: 1.05rem; }
 }
 .session-soon { background: var(--red); color: #fff; padding: .15em .6em; border-radius: 999px; letter-spacing: .08em; }
+.btn-soon { border: 1px dashed currentColor; opacity: .6; cursor: default; text-align: center; }
+.btn-soon:hover { transform: none; }

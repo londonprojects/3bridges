@@ -448,3 +448,4 @@ a.h-card:hover .h-img img { transform: scale(1.04); }
 @media (max-width: 960px) { #read .feature-grid { grid-template-columns: 1fr; } }
 .thumb .play { left: auto; top: auto; right: 14px; bottom: 14px; margin: 0; width: 46px; height: 46px; }
 .thumb .play::after { left: 18px; top: 14px; border-left-width: 13px; border-top-width: 9px; border-bottom-width: 9px; }
+@media (min-width: 961px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }

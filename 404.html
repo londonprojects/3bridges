@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — FTL</title>
+<meta name="robots" content="noindex">
+<script>
+  // Send old Wix addresses (3bridges.org.uk/post/…, /blog, /blank-1, …) to their new pages.
+  (function () {
+    var base = location.hostname.slice(-10) === 'github.io' ? '/3bridges/' : '/';
+    var path = location.pathname;
+    if (path.indexOf(base) === 0) path = path.slice(base.length); else path = path.replace(/^\//, '');
+    path = path.replace(/\/+$/, '');
+    var CATS = {
+      'watch-videos-test': 'watch', 'listen-to-stories': 'stories', 'read-books': 'books',
+      'health-wellness': 'health', 'innergrowth': 'growth', 'audiobooks': 'audiobooks',
+      'civilization-reflection1': 'civilization', 'meaning-of-life': 'meaning',
+      'people-their-times': 'people', 'science-the-unknown': 'science', 'songs': 'music', 'features': 'features'
+    };
+    var to = null, m;
+    if ((m = path.match(/^post\/([^\/?#]+)/))) to = 'post.html?p=' + encodeURIComponent(decodeURIComponent(m[1]));
+    else if ((m = path.match(/^blog\/categories\/([^\/?#]+)/))) to = CATS[m[1]] ? 'works.html?c=' + CATS[m[1]] : 'works.html';
+    else if (/^blog(\/|$)/.test(path)) to = 'works.html';
+    else if (path === 'blank') to = 'works.html?c=health';
+    else if (/^blank-1(\/|$)/.test(path) || /^event-details/.test(path) || /^group\//.test(path)) to = 'reading.html';
+    else if (/^pricing-plans/.test(path) || /^plans-pricing/.test(path)) to = 'membership.html';
+    if (to) location.replace(base + to);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // 404 pages can be served at any depth, so resolve assets from the site root.
+  document.write('<base href="' + (location.hostname.slice(-10) === 'github.io' ? '/3bridges/' : '/') + '">');
+</script>
+<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="pages.css?v=2">
+</head>
+<body data-page="">
+<div id="site-header"></div>
+<main>
+  <section class="page-hero page-hero-center not-found-page">
+    <div class="wrap">
+      <p class="eyebrow">Page not found</p>
+      <h1>This path has <em>moved on.</em></h1>
+      <p class="page-lede">The page you were looking for isn’t here any more — but there’s plenty to explore.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="index.html">Go to the homepage</a>
+        <a class="btn btn-outline" href="works.html">Browse our works</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="data.js?v=2"></script>
+<script src="site.js?v=2"></script>
+</body>
+</html>
