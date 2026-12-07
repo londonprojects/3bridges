@@ -449,3 +449,39 @@ a.h-card:hover .h-img img { transform: scale(1.04); }
 .thumb .play { left: auto; top: auto; right: 14px; bottom: 14px; margin: 0; width: 46px; height: 46px; }
 .thumb .play::after { left: 18px; top: 14px; border-left-width: 13px; border-top-width: 9px; border-bottom-width: 9px; }
 @media (min-width: 961px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+
+/* Footer legal links */
+.footer-base { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { color: inherit; }
+
+/* Home top: Pause hero, Three Bridges art, Works & Community */
+.pause-hero { background: linear-gradient(180deg, #3d4a66 0%, #4f5d7c 70%, #6b7393 100%); color: #f3efe6; }
+.pause-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-top: 56px; padding-bottom: 56px; }
+.pause-copy { flex: 1 1 380px; min-width: 0; }
+.pause-hero .pause-intro { margin: 0; font-family: var(--serif); font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.35; color: #f3efe6; }
+.pause-hero h1 { margin: .35em 0 .2em; font-family: var(--serif); font-weight: 600; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; color: #f2d49b; max-width: 12ch; }
+.pause-hero .pause-lede { margin: 0; color: #f3efe6; font-family: var(--serif); font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.35; }
+.pause-feat { margin: 1.1em 0 .4em; font-family: var(--serif); font-weight: 600; font-size: 1.4rem; color: #f2d49b; }
+.pause-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; }
+.pause-links a { color: #f3efe6; font-family: var(--serif); font-size: 1.2rem; text-decoration: none; border-bottom: 1px solid rgba(243,239,230,.6); padding: 2px 6px; }
+.pause-links a + a { margin-left: 28px; position: relative; }
+.pause-links a + a::before { content: ""; position: absolute; left: -15px; top: 20%; height: 60%; border-left: 1px solid var(--gold); }
+.pause-links a:hover { color: #f2d49b; border-color: #f2d49b; }
+.pause-video { flex: 1 1 380px; min-width: 0; max-width: 560px; position: relative; display: block; border: 2px solid #e0b866; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px rgba(10,14,28,.35); }
+.pause-video img { width: 100%; height: auto; aspect-ratio: 348 / 224; object-fit: cover; display: block; }
+.pause-play { position: absolute; left: 50%; top: 42%; width: 64px; height: 64px; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; background: rgba(0,0,0,.25); }
+.pause-play::after { content: ""; position: absolute; left: 24px; top: 17px; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.pause-caption { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 2vw, 1.6rem); color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.pause-video:hover .pause-play { background: rgba(0,0,0,.45); }
+.bridges-art { background: linear-gradient(180deg, #6b7393, #f1d9b0 30%, #fbf1e0); }
+.bridges-art img { display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto; }
+.community { background: #fbf1e0; padding: 24px 0 88px; }
+.community-title { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 0 0 40px; font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4vw, 3rem); color: #1f2350; text-align: center; }
+.community-title::before, .community-title::after { content: ""; width: 56px; border-top: 2px solid var(--gold); }
+.community-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.community-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 24px; border: 1.5px solid #e2b86b; border-radius: 16px; background: linear-gradient(180deg, #fffaf1, #fbeedb); color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.community-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(160,110,40,.18); }
+.community-card svg { width: 56px; height: 56px; fill: none; stroke: #b07a2a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.community-card h3 { margin: 12px 0 0; padding-bottom: 12px; border-bottom: 1px solid #e2b86b; font-family: var(--serif); font-weight: 600; font-size: 1.6rem; color: #1f2350; }
+.community-card p { margin: 12px 0 0; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }

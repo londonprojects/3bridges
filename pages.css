@@ -198,3 +198,11 @@
 .session-soon { background: var(--red); color: #fff; padding: .15em .6em; border-radius: 999px; letter-spacing: .08em; }
 .btn-soon { border: 1px dashed currentColor; opacity: .6; cursor: default; text-align: center; }
 .btn-soon:hover { transform: none; }
+
+/* Legal pages */
+.legal { padding-top: 50px; }
+.legal p, .legal li { font-size: 1.05rem; line-height: 1.75; color: #2e2a25; }
+.legal ul { padding-left: 1.2em; margin: 0 0 1.2em; }
+.legal li { margin-bottom: .5em; }
+.legal h2 { font-size: 1.5rem; }
+.legal a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }

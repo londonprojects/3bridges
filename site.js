@@ -53,7 +53,7 @@
           <a href="membership.html">Membership</a>
         </div>
       </div>
-      <div class="wrap footer-base">© 2026 Fangtianliang</div>
+      <div class="wrap footer-base"><span>© 2026 Fangtianliang</span><span class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>
     </footer>`;
   }
 

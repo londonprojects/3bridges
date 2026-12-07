@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body data-page="home">
 
@@ -17,31 +17,47 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero-sky" aria-hidden="true">
-      <svg class="bridges" viewBox="0 0 1200 300" preserveAspectRatio="none">
-        <path d="M0 260 Q 200 120 400 260" />
-        <path d="M400 260 Q 600 90 800 260" />
-        <path d="M800 260 Q 1000 120 1200 260" />
-        <line x1="0" y1="260" x2="1200" y2="260" />
-      </svg>
+  <section class="pause-hero">
+    <div class="wrap pause-grid">
+      <div class="pause-copy">
+        <p class="pause-intro">The world urges us to go faster,<br>higher and stronger.<br>Few invite us to pause.</p>
+        <h1>Pause. Take a moment to think.</h1>
+        <p class="pause-lede">Explore traditional wisdom.<br>Reflect on modern civilisation.</p>
+        <p class="pause-feat">Featured Works</p>
+        <nav class="pause-links" aria-label="Featured works">
+          <a href="works.html?c=watch">Videos</a>
+          <a href="works.html?c=audiobooks">Audiobooks</a>
+          <a href="works.html?c=books">Books</a>
+        </nav>
+      </div>
+      <a class="pause-video" href="works.html?c=watch">
+        <img src="img/home-sunset.jpg" alt="Play: Let us back home together" width="348" height="224">
+      </a>
     </div>
-    <div class="wrap hero-inner">
-      <p class="eyebrow">The Choice</p>
-      <h1>
-        The world urges us forward.<br>
-        <em>Few remind us to pause.</em>
-      </h1>
-      <p class="hero-lede">
-        Some choices shape today. Some shape a lifetime. And one kind of choice
-        determines who we become — and where a civilization is headed.
-      </p>
-      <div class="hero-actions">
-        <a href="#works" class="btn btn-primary">Begin exploring</a>
-        <a href="reading.html" class="btn btn-ghost">Join a reading circle</a>
+  </section>
+
+  <section class="bridges-art" aria-label="Explore the Three Bridges: East &amp; West, Tradition &amp; Modernity, Science &amp; Religion">
+    <img src="img/three-bridges.jpg" alt="Explore the Three Bridges: East &amp; West, Tradition &amp; Modernity, Science &amp; Religion — three glowing circles above the globe, between the Great Wall and a European city" width="853" height="540">
+  </section>
+
+  <section class="community">
+    <div class="wrap">
+      <h2 class="community-title">Works &amp; Community</h2>
+      <div class="community-cards">
+        <a class="community-card" href="works.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v26c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v26"/></svg>
+          <h3>Fang Tianliang’s Works</h3><p>Read and watch</p>
+        </a>
+        <a class="community-card" href="membership.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="15" r="5"/><circle cx="12" cy="19" r="4"/><circle cx="36" cy="19" r="4"/><path d="M14 38c0-6 4-11 10-11s10 5 10 11M4 38c0-5 3-9 8-9 2 0 3 .5 4 1M44 38c0-5-3-9-8-9-2 0-3 .5-4 1"/></svg>
+          <h3>3B Community</h3><p>Comments and suggestions</p>
+        </a>
+        <a class="community-card" href="reading.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M38 6 20 24l-4 10 10-4L44 12zM20 24l6 6M10 42h18"/></svg>
+          <h3>New Voices</h3><p>Community recommendations and editorial review</p>
+        </a>
       </div>
     </div>
-    <div class="hero-scroll" aria-hidden="true">Faster · Higher · Stronger — or wiser?</div>
   </section>
 
   <!-- MANIFESTO -->
@@ -269,6 +285,6 @@
 <div id="site-footer"></div>
 
 <script src="data.js?v=2"></script>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
