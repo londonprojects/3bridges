@@ -1,7 +1,5 @@
 # Old Wix addresses → new pages (read by Cloudflare; ignored by GitHub Pages, where 404.html does the same job).
-# First matching line wins, so specific rules come before the catch-alls.
-
-/post/:slug                                 /post?p=:slug          301
+# Cloudflare wants exact (static) paths first, then the ones with :placeholders or * catch-alls.
 
 /blog/categories/watch-videos-test          /works?c=watch         301
 /blog/categories/listen-to-stories          /works?c=stories       301
@@ -15,17 +13,17 @@
 /blog/categories/science-the-unknown        /works?c=science       301
 /blog/categories/songs                      /works?c=music         301
 /blog/categories/features                   /works?c=features      301
-/blog/*                                     /works                 301
 /blog                                       /works                 301
-
 /blank                                      /works?c=health        301
 /blank-1                                    /reading               301
-/blank-1/*                                  /reading               301
 /event-details                              /reading               301
+/pricing-plans                              /membership            301
+/plans-pricing                              /membership            301
+
+/post/:slug                                 /post?p=:slug          301
+/blog/*                                     /works                 301
+/blank-1/*                                  /reading               301
 /event-details/*                            /reading               301
 /group/*                                    /reading               301
-
-/pricing-plans                              /membership            301
 /pricing-plans/*                            /membership            301
-/plans-pricing                              /membership            301
 /plans-pricing/*                            /membership            301
