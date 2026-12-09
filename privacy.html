@@ -15,8 +15,8 @@
     posthog.init('phc_tG9FdZwJuqq6LUNSVPsPCYJLr9zYkLRtEAjbL9UuqR2D', {
         api_host: 'https://eu.i.posthog.com',
         defaults: '2026-08-30',
-        persistence: 'memory',
-        person_profiles: 'identified_only',
+        cookieless_mode: 'always',
+        person_profiles: 'never',
         disable_session_recording: true,
     })
 </script>
