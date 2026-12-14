@@ -35,7 +35,8 @@
 
     // Homepage
     'home.intro': ['The world urges us to go faster,<br>higher and stronger.<br>Few invite us to pause.', '世界催促我们更快、<br>更高、更强。<br>很少有人邀请我们停下来。'],
-    'home.h1': ['Pause. Take a moment to think.', '停一停，想一想。'],
+    'home.h1': ['Pause. Take a moment.', '停一停，静一静。'],
+    'home.bridges.h': ['Build the Three Bridges:', '共建三座桥梁：'],
     'home.lede': ['Read, discuss and write together.<br>Explore traditional wisdom. Reflect on modern civilisation.', '一起阅读、交流、写作。<br>探索传统智慧，反思现代文明。'],
     'home.feat': ['Start here', '从这里开始'],
     'home.feat.community': ['Community works', '社区作品'],
