@@ -1,5 +1,5 @@
 // "Edit site" for editors: click any text on the page, retype it, click away to save.
-// Saved per language (English and 中文 are edited separately). Clearing a text puts the original back.
+// Clearing a text puts the original back.
 (function () {
   const { api, t, T } = window.SITE;
   const SEL = '[data-i18n],[data-i18n-html],[data-edit]';
@@ -18,7 +18,7 @@
   const say = (msg, sticky) => {
     status.textContent = msg;
     clearTimeout(timer);
-    if (!sticky) timer = setTimeout(() => { status.textContent = on ? t('edit.lang') : ''; }, 2500);
+    if (!sticky) timer = setTimeout(() => { status.textContent = ''; }, 2500);
   };
 
   let on = false;
@@ -43,7 +43,6 @@
     btn.textContent = on ? t('edit.off') : t('edit.on');
     btn.setAttribute('aria-pressed', on);
     btn.title = t('edit.hint');
-    status.textContent = on ? t('edit.lang') : '';
     mark();
   };
   btn.addEventListener('click', () => {

@@ -2,7 +2,8 @@
 // everything not saved here shows the text built into the pages.
 import { HttpError } from './auth.js'
 
-export const KEY = /^[a-z0-9][a-z0-9_.-]{0,79}$/
+// 3q.org.uk keeps its texts in the same table, all starting "3q."
+export const KEY = /^(?!3q\.)[a-z0-9][a-z0-9_.-]{0,79}$/
 const LANGS = ['en', 'zh']
 const MAX = 8000
 
@@ -32,7 +33,7 @@ export async function cleanHtml(html) {
 
 /** { key: { en?, zh? } } for every edited text */
 export async function allText(env) {
-  const { results } = await env.DB.prepare('SELECT key, lang, value FROM site_text').all()
+  const { results } = await env.DB.prepare("SELECT key, lang, value FROM site_text WHERE key NOT LIKE '3q.%'").all()
   const out = {}
   for (const r of results) (out[r.key] ||= {})[r.lang] = r.value
   return out
@@ -69,13 +70,13 @@ export async function saveText(env, user, body) {
 
 export async function textHistory(env) {
   const { results } = await env.DB.prepare(`SELECT h.id, h.key, h.lang, h.before, h.after, h.created_at, u.name AS by_name
-    FROM site_text_history h LEFT JOIN users u ON u.id = h.user_id ORDER BY h.id DESC LIMIT 100`).all()
+    FROM site_text_history h LEFT JOIN users u ON u.id = h.user_id WHERE h.key NOT LIKE '3q.%' ORDER BY h.id DESC LIMIT 100`).all()
   return results
 }
 
 /** Put a text back to what it was before one change */
 export async function restoreText(env, user, id) {
-  const h = await env.DB.prepare('SELECT key, lang, before, html FROM site_text_history WHERE id = ?').bind(Number(id) || 0).first()
+  const h = await env.DB.prepare("SELECT key, lang, before, html FROM site_text_history WHERE id = ? AND key NOT LIKE '3q.%'").bind(Number(id) || 0).first()
   if (!h) throw new HttpError(404, 'not_found')
   return saveText(env, user, { key: h.key, lang: h.lang, value: h.before ?? '', html: !!h.html })
 }

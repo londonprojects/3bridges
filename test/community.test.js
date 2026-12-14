@@ -162,6 +162,8 @@ describe('edit site text', () => {
     expect(html.data.value).toBe('<b class="x">Hi</b> <a>bad</a> <a href="terms.html">ok</a>text<span class="num">01</span>')
     expect((await ed.put('/api/editor/text', { key: 'Bad Key!', lang: 'en', value: 'x' })).status).toBe(400)
     expect((await ed.put('/api/editor/text', { key: 'home.h1', lang: 'fr', value: 'x' })).status).toBe(400)
+    // 3q.org.uk's texts share the table but can't be changed from here
+    expect((await ed.put('/api/editor/text', { key: '3q.zh.abc', lang: 'zh', value: 'x' })).status).toBe(400)
 
     const all = await reader.get('/api/text')
     expect(all.data.text['home.h1']).toEqual({ en: 'Pause. Breathe.' })

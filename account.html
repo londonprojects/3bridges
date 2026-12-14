@@ -35,8 +35,8 @@
 
 <div id="site-footer"></div>
 
-<script src="i18n.js?v=2"></script>
-<script src="site.js?v=5"></script>
+<script src="i18n.js?v=3"></script>
+<script src="site.js?v=6"></script>
 <script>
 (function () {
   const { api, me, t, T, esc, workUrl, authorUrl } = window.SITE;
@@ -108,21 +108,17 @@
         <p class="fine">${t('acct.profile_help')}</p>
         <label for="name">${t('acct.name')}</label><input id="name" maxlength="60" required value="${esc(u.name)}">
         <label for="bio">${t('acct.bio')}</label><textarea id="bio" rows="4" maxlength="600">${esc(u.bio)}</textarea>
-        <label for="plang">${t('acct.pref_lang')}</label>
-        <select id="plang"><option value="en">English</option><option value="zh" lang="zh-Hans">中文</option></select>
         <p class="form-msg" role="status"></p>
         <button class="btn btn-primary">${t('save')}</button>
       </form>`;
     const pf = document.getElementById('pf');
-    pf.plang.value = u.lang;
     pf.addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = pf.querySelector('.form-msg');
       try {
-        const r = await api('/me', { method: 'PUT', body: { name: pf.name.value, bio: pf.bio.value, lang: pf.plang.value } });
+        const r = await api('/me', { method: 'PUT', body: { name: pf.name.value, bio: pf.bio.value} });
         msg.textContent = t('acct.saved');
         document.getElementById('nav-account').textContent = r.user.name;
-        if (r.user.lang !== T.lang) T.setLang(r.user.lang);
       } catch (err) { msg.textContent = err.message; }
     });
     document.getElementById('out').addEventListener('click', async () => { await api('/auth/logout', { body: {} }).catch(() => {}); location.href = 'index.html'; });

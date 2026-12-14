@@ -1,4 +1,4 @@
-// English / 中文. The language comes from ?lang=en|zh, then the reader's last choice, then the browser.
+// Site text. English only; text editors retype ("Edit site") overrides the built-in wording.
 // Static text uses data-i18n="key" (text), data-i18n-html="key" (trusted markup from this file),
 // data-i18n-ph="key" (placeholder) and data-i18n-aria="key" (aria-label). Scripts use I18N.t('key').
 (function () {
@@ -259,14 +259,8 @@
     'err.network': ['Can’t reach Three Bridges. Check your connection.', '无法连接，请检查网络。'],
   }
 
-  const pick = () => {
-    const url = new URL(location.href)
-    const q = url.searchParams.get('lang')
-    if (q === 'en' || q === 'zh') { try { localStorage.setItem('lang', q) } catch (e) {} return q }
-    try { const s = localStorage.getItem('lang'); if (s === 'en' || s === 'zh') return s } catch (e) {}
-    return /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en'
-  }
-  const lang = pick()
+  // Three Bridges is an English-only site (3q.org.uk is the Chinese one); the Chinese strings are kept for reference
+  const lang = 'en'
   const i = lang === 'zh' ? 1 : 0
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'
   document.documentElement.dataset.lang = lang
@@ -321,12 +315,7 @@
       else apply()
     }).catch(() => {})
   }
-  const setLang = (l) => {
-    try { localStorage.setItem('lang', l) } catch (e) {}
-    const url = new URL(location.href)
-    url.searchParams.delete('lang')
-    location.replace(url.toString())
-  }
+  const setLang = () => {}
   const date = (iso) => {
     if (!iso) return ''
     const d = new Date(String(iso).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? '' : 'Z'))

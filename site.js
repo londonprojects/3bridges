@@ -30,12 +30,10 @@
         <button class="menu-toggle" aria-expanded="false" aria-controls="nav">${t('nav.menu')}</button>
         <nav id="nav" class="nav">
           ${NAV.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''} data-i18n="${l}">${t(l)}</a>`).join('')}
-          <button type="button" class="lang-switch" lang="${T.lang === 'zh' ? 'en' : 'zh-Hans'}" aria-label="${t('nav.switch_label')}">${t('nav.switch')}</button>
           <a class="nav-login" id="nav-account" href="account.html"${page === 'account' ? ' aria-current="page"' : ''}>${t('nav.signin')}</a>
         </nav>
       </div>
     </header>`;
-    document.querySelector('.lang-switch').addEventListener('click', () => T.setLang(T.lang === 'zh' ? 'en' : 'zh'));
   }
 
   const footer = document.getElementById('site-footer');
@@ -97,7 +95,7 @@
   // Editors get the "Edit site" button: retype any text on the page in place
   me().then((u) => {
     if (!u || u.role !== 'editor') return;
-    const s = document.createElement('script'); s.src = 'edit.js?v=1'; s.defer = true;
+    const s = document.createElement('script'); s.src = 'edit.js?v=2'; s.defer = true;
     document.body.appendChild(s);
   });
 
