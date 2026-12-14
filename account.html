@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account — Three Bridges</title>
+<meta name="description" content="Sign in to Three Bridges to comment, write and publish.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="pages.css?v=4">
+<link rel="stylesheet" href="community.css?v=1">
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_tG9FdZwJuqq6LUNSVPsPCYJLr9zYkLRtEAjbL9UuqR2D', {
+        api_host: '/q3', // our own domain: the Worker (worker/index.js) forwards it to PostHog EU, so ad blockers don't drop it
+        ui_host: 'https://eu.posthog.com',
+        defaults: '2026-08-30',
+        cookieless_mode: 'always',
+        person_profiles: 'never',
+        disable_session_recording: true,
+    })
+</script>
+</head>
+<body data-page="account">
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero"><div class="wrap narrow" id="acct"><p class="muted" data-i18n="loading">Loading…</p></div></section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="i18n.js?v=1"></script>
+<script src="site.js?v=4"></script>
+<script>
+(function () {
+  const { api, me, t, T, esc, workUrl, authorUrl } = window.SITE;
+  T.apply();
+  const box = document.getElementById('acct');
+  const next = (() => { const n = new URLSearchParams(location.search).get('next') || ''; return /^[\w.-]+\.html(\?[^#]*)?$/.test(n) ? n : ''; })();
+
+  function signIn() {
+    box.innerHTML = `<h1>${t('acct.h')}</h1><p class="page-lede">${t('acct.lede')}</p>
+      <form id="f1" class="form-card">
+        <label for="email">${t('acct.email')}</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <p class="form-msg" role="alert"></p>
+        <button class="btn btn-primary">${t('acct.send')}</button>
+        <p class="fine">${t('acct.terms')}</p>
+      </form>`;
+    const f = document.getElementById('f1');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = f.email.value.trim(); const msg = f.querySelector('.form-msg'); const b = f.querySelector('button');
+      b.disabled = true; msg.textContent = '';
+      try { const r = await api('/auth/start', { body: { email, lang: T.lang } }); codeStep(email, r.dev_code); }
+      catch (err) { msg.textContent = err.message; b.disabled = false; }
+    });
+  }
+  function codeStep(email, devCode) {
+    box.innerHTML = `<h1>${t('acct.h')}</h1>
+      <form id="f2" class="form-card">
+        <p>${esc(t('acct.code_sent', { email }))}</p>
+        <label for="code">${t('acct.code')}</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required class="code-input">
+        <p class="form-msg" role="alert"></p>
+        <button class="btn btn-primary">${t('acct.verify')}</button>
+        <button type="button" class="link-btn" id="other">${t('acct.other')}</button>
+      </form>`;
+    const f = document.getElementById('f2');
+    if (devCode) f.code.value = devCode; // local development only: the Worker returns the code instead of emailing it
+    f.code.focus();
+    document.getElementById('other').addEventListener('click', signIn);
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = f.querySelector('.form-msg'); const b = f.querySelector('button');
+      b.disabled = true; msg.textContent = '';
+      try {
+        await api('/auth/verify', { body: { email, code: f.code.value, lang: T.lang } });
+        if (next) location.href = next; else location.reload();
+      } catch (err) { msg.textContent = err.message; b.disabled = false; }
+    });
+  }
+  async function account(u) {
+    let works = [];
+    try { works = (await api('/my/works')).works; } catch (e) {}
+    box.innerHTML = `<p class="eyebrow">${esc(u.email)}</p><h1>${esc(t('acct.hello', { name: u.name }))}</h1>
+      <p class="acct-actions">
+        <a class="btn btn-primary" href="write.html">${t('acct.new')}</a>
+        <a class="btn btn-outline" href="${authorUrl(u.slug)}">${t('acct.view_page')}</a>
+        ${u.role === 'editor' ? `<a class="btn btn-outline" href="editor.html">${t('acct.editor')}</a>` : ''}
+        <button type="button" class="link-btn" id="out">${t('acct.signout')}</button>
+      </p>
+      <h2 class="section-sub">${t('acct.works')}</h2>
+      ${works.length ? `<ul class="my-works">${works.map((w) => `<li>
+          <a href="${w.status === 'published' ? workUrl(w) : 'write.html?id=' + w.id}"><strong>${esc(w.title)}</strong></a>
+          <span class="status status-${w.status}">${esc(t('status.' + w.status))}</span>
+          <span class="muted">${esc(T.date(w.updated_at))}</span>
+          ${w.status === 'rejected' && w.editor_note ? `<p class="editor-note"><strong>${t('acct.note')}</strong> ${esc(w.editor_note)}</p>` : ''}
+          <a class="link-btn" href="write.html?id=${w.id}">${t('edit')}</a></li>`).join('')}</ul>` : `<p class="muted">${t('acct.no_works')}</p>`}
+      <h2 class="section-sub">${t('acct.profile')}</h2>
+      <form id="pf" class="form-card">
+        <p class="fine">${t('acct.profile_help')}</p>
+        <label for="name">${t('acct.name')}</label><input id="name" maxlength="60" required value="${esc(u.name)}">
+        <label for="bio">${t('acct.bio')}</label><textarea id="bio" rows="4" maxlength="600">${esc(u.bio)}</textarea>
+        <label for="plang">${t('acct.pref_lang')}</label>
+        <select id="plang"><option value="en">English</option><option value="zh" lang="zh-Hans">中文</option></select>
+        <p class="form-msg" role="status"></p>
+        <button class="btn btn-primary">${t('save')}</button>
+      </form>`;
+    const pf = document.getElementById('pf');
+    pf.plang.value = u.lang;
+    pf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = pf.querySelector('.form-msg');
+      try {
+        const r = await api('/me', { method: 'PUT', body: { name: pf.name.value, bio: pf.bio.value, lang: pf.plang.value } });
+        msg.textContent = t('acct.saved');
+        document.getElementById('nav-account').textContent = r.user.name;
+        if (r.user.lang !== T.lang) T.setLang(r.user.lang);
+      } catch (err) { msg.textContent = err.message; }
+    });
+    document.getElementById('out').addEventListener('click', async () => { await api('/auth/logout', { body: {} }).catch(() => {}); location.href = 'index.html'; });
+  }
+  me().then((u) => (u ? (next ? (location.href = next) : account(u)) : signIn()));
+})();
+</script>
+</body>
+</html>

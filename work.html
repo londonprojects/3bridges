@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community work — Three Bridges</title>
+<meta name="description" content="A work published by a Three Bridges reader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="pages.css?v=4">
+<link rel="stylesheet" href="community.css?v=1">
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_tG9FdZwJuqq6LUNSVPsPCYJLr9zYkLRtEAjbL9UuqR2D', {
+        api_host: '/q3', // our own domain: the Worker (worker/index.js) forwards it to PostHog EU, so ad blockers don't drop it
+        ui_host: 'https://eu.posthog.com',
+        defaults: '2026-08-30',
+        cookieless_mode: 'always',
+        person_profiles: 'never',
+        disable_session_recording: true,
+    })
+</script>
+</head>
+<body data-page="community">
+<div id="site-header"></div>
+
+<main>
+  <article class="article" id="article"><div class="wrap narrow"><p class="muted" data-i18n="loading">Loading…</p></div></article>
+  <section class="comments" id="comments" hidden></section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="i18n.js?v=1"></script>
+<script src="site.js?v=4"></script>
+<script>
+(function () {
+  const { api, t, T, esc, renderBody, authorUrl, comments } = window.SITE;
+  T.apply();
+  const id = new URLSearchParams(location.search).get('id');
+  const el = document.getElementById('article');
+  api('/works/' + encodeURIComponent(id || '0')).then(({ work: w, mine }) => {
+    document.title = w.title + ' — Three Bridges';
+    const preview = w.status !== 'published';
+    el.setAttribute('lang', w.lang === 'zh' ? 'zh-Hans' : 'en');
+    el.innerHTML = `<div class="wrap narrow">
+      ${preview ? `<p class="notice">${t('work.preview')} <strong>${esc(t('status.' + w.status))}</strong></p>` : ''}
+      <header class="article-head">
+        <p class="eyebrow"><a href="community.html?c=${esc(w.category)}">${esc(t('cat.' + w.category))}</a></p>
+        <h1>${esc(w.title)}</h1>
+        ${w.summary ? `<p class="page-lede">${esc(w.summary)}</p>` : ''}
+        <p class="meta">${t('by')} <a href="${authorUrl(w.author.slug)}">${esc(w.author.name)}</a>${w.published_at ? ' · ' + esc(T.date(w.published_at)) : ''}</p>
+        ${mine ? `<p><a class="btn btn-outline" href="write.html?id=${w.id}">${t('work.edit')}</a></p>` : ''}
+      </header>
+      <div class="article-body work-body">${renderBody(w.body)}</div>
+      <aside class="author-box"><p class="eyebrow">${t('work.about')}</p>
+        <p><a href="${authorUrl(w.author.slug)}"><strong>${esc(w.author.name)}</strong></a></p>
+        <p><a class="link-arrow" href="${authorUrl(w.author.slug)}">${esc(t('work.more_by', { name: w.author.name }))}</a></p></aside>
+    </div>`;
+    if (!preview) {
+      const c = document.getElementById('comments');
+      c.hidden = false;
+      comments(c, 'work:' + w.id);
+    }
+  }).catch(() => {
+    el.innerHTML = `<div class="wrap narrow not-found"><h1>${t('work.notfound')}</h1><p><a href="community.html">${t('work.browse')}</a></p></div>`;
+  });
+})();
+</script>
+</body>
+</html>

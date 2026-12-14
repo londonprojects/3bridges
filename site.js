@@ -1,19 +1,24 @@
 // Shared layout + helpers for every page.
 (function () {
-  const LOGO = 'https://static.wixstatic.com/media/16332d_e318309eb0ee47c494a47f183ec9ebac~mv2.jpg/v1/fill/w_144,h_144,al_c,q_85/logo.jpg';
+  const T = window.I18N || { t: (k) => k, apply() {}, lang: 'en', setLang() {}, date: (d) => d };
+  const { t } = T;
   const page = document.body.dataset.page || '';
 
+  // Three arches: the "three bridges" between East & West, tradition & modernity, science & faith
+  const LOGO = `<svg class="brand-logo brand-svg" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#a3261c"/><path d="M5 30c3-8 6-11 9-11s6 3 9 11M14 30c3-8 6-11 9-11s6 3 9 11M23 30c3-8 6-11 9-11s4 2 7 9" fill="none" stroke="#f6f1e8" stroke-width="2.2" stroke-linecap="round"/><path d="M4 31.5h36" stroke="#c09a5b" stroke-width="2" stroke-linecap="round"/></svg>`;
+
   const NAV = [
-    ['works', 'works.html', 'Our Works'],
-    ['health', 'works.html?c=health', 'Health &amp; Wellness'],
-    ['reading', 'reading.html', 'Reading Together'],
-    ['membership', 'membership.html', 'Membership'],
+    ['community', 'community.html', 'nav.community'],
+    ['write', 'write.html', 'nav.write'],
+    ['works', 'works.html', 'nav.ftl'],
+    ['reading', 'reading.html', 'nav.reading'],
+    ['membership', 'membership.html', 'nav.membership'],
   ];
 
   const brand = (cls = '') => `
-    <a href="index.html" class="brand ${cls}" aria-label="FTL home">
-      <img class="brand-logo" src="${LOGO}" alt="">
-      <span class="brand-text"><strong>FTL</strong><small>For Truth &amp; Life</small></span>
+    <a href="index.html" class="brand ${cls}" aria-label="${t('brand.name')}">
+      ${LOGO}
+      <span class="brand-text"><strong>${t('brand.name')}</strong><small>${t('brand.tag')}</small></span>
     </a>`;
 
   const header = document.getElementById('site-header');
@@ -22,12 +27,15 @@
     <header class="site-header" id="top">
       <div class="wrap header-inner">
         ${brand()}
-        <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="nav">${t('nav.menu')}</button>
         <nav id="nav" class="nav">
-          ${NAV.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}
+          ${NAV.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t(l)}</a>`).join('')}
+          <button type="button" class="lang-switch" lang="${T.lang === 'zh' ? 'en' : 'zh-Hans'}" aria-label="${t('nav.switch_label')}">${t('nav.switch')}</button>
+          <a class="nav-login" id="nav-account" href="account.html"${page === 'account' ? ' aria-current="page"' : ''}>${t('nav.signin')}</a>
         </nav>
       </div>
     </header>`;
+    document.querySelector('.lang-switch').addEventListener('click', () => T.setLang(T.lang === 'zh' ? 'en' : 'zh'));
   }
 
   const footer = document.getElementById('site-footer');
@@ -37,40 +45,70 @@
       <div class="wrap footer-grid">
         <div>
           ${brand('brand-footer')}
-          <p class="footer-note">Through the lens of civilizational reflection.</p>
+          <p class="footer-note">${t('foot.note')}</p>
         </div>
         <div>
-          <h4>Explore</h4>
-          <a href="works.html?c=watch">Videos</a>
-          <a href="works.html?c=stories">Stories</a>
-          <a href="works.html?c=books">Books</a>
-          <a href="works.html?c=health">Health &amp; Wellness</a>
-          <a href="works.html?c=growth">Inner Growth</a>
+          <h4>${t('foot.community')}</h4>
+          <a href="community.html">${t('foot.browse')}</a>
+          <a href="write.html">${t('foot.write')}</a>
+          <a href="account.html">${t('foot.account')}</a>
+          <a href="reading.html">${t('foot.reading')}</a>
+          <a href="membership.html">${t('foot.membership')}</a>
         </div>
         <div>
-          <h4>Connect</h4>
-          <a href="reading.html">Reading Together</a>
-          <a href="membership.html">Membership</a>
+          <h4>${t('foot.ftl')}</h4>
+          <a href="works.html?c=watch">${t('foot.videos')}</a>
+          <a href="works.html?c=stories">${t('foot.stories')}</a>
+          <a href="works.html?c=books">${t('foot.books')}</a>
+          <a href="works.html?c=health">${t('foot.health')}</a>
+          <a href="works.html?c=growth">${t('foot.growth')}</a>
         </div>
       </div>
-      <div class="wrap footer-base"><span>© 2026 Fangtianliang</span><span class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>
+      <div class="wrap footer-base"><span>${t('foot.copy')}</span><span class="footer-legal"><a href="privacy.html">${t('foot.privacy')}</a><a href="terms.html">${t('foot.terms')}</a></span></div>
     </footer>`;
   }
+  T.apply();
+
+  // ---- Community API ----
+  const api = async (path, opts = {}) => {
+    let res;
+    try {
+      res = await fetch('/api' + path, {
+        method: opts.method || (opts.body ? 'POST' : 'GET'),
+        headers: opts.body ? { 'Content-Type': 'application/json' } : {},
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        credentials: 'same-origin',
+      });
+    } catch (e) { throw new Error(t('err.network')); }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const key = 'err.' + (data.error || 'server');
+      const err = new Error(t(key) === key ? t('err.server') : t(key));
+      err.code = data.error; err.status = res.status;
+      throw err;
+    }
+    return data;
+  };
+  let meP = null;
+  const me = () => (meP = meP || api('/me').then((d) => d.user).catch(() => null));
+  // Show the reader's name instead of "Sign in" once we know who they are
+  const acct = document.getElementById('nav-account');
+  if (acct) me().then((u) => { if (u) acct.textContent = u.name; });
 
   // Mobile menu
-  const t = document.querySelector('.menu-toggle');
+  const mt = document.querySelector('.menu-toggle');
   const n = document.getElementById('nav');
-  if (t && n) {
-    t.addEventListener('click', () => {
+  if (mt && n) {
+    mt.addEventListener('click', () => {
       const open = n.classList.toggle('open');
-      t.setAttribute('aria-expanded', open);
+      mt.setAttribute('aria-expanded', open);
     });
   }
 
   // Helpers shared by page scripts
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-  const fmtDate = (d) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const fmtDate = (d) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString(T.lang === 'zh' ? 'zh-CN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   const niceTitle = (t) => {
     t = String(t || '').replace(/\s+/g, ' ').trim();
     const orig = t;
@@ -113,6 +151,87 @@
     s.classList.add('reveal'); io.observe(s);
   });
 
-  window.SITE = { esc, clean, niceTitle, fmtDate, data, catName, kind, readMeta, thumb, postUrl, card, reveal };
+
+  // ---- Community helpers ----
+  const workUrl = (w) => 'work.html?id=' + w.id;
+  const authorUrl = (slug) => 'author.html?u=' + encodeURIComponent(slug);
+  const commentsLabel = (n) => n === 1 ? t('comments.one') : t('comments.n', { n });
+  const workCard = (w, opts = {}) => `
+    <a class="card work-card" href="${workUrl(w)}" lang="${w.lang === 'zh' ? 'zh-Hans' : 'en'}">
+      <p class="card-cat">${esc(t('cat.' + w.category))}${w.lang === 'zh' ? ' · 中文' : ' · EN'}</p>
+      <h3>${esc(w.title)}</h3>
+      ${w.summary ? `<p class="card-desc">${esc(w.summary)}</p>` : ''}
+      <p class="meta">${opts.noAuthor ? '' : `${esc(w.author.name)} · `}${esc(T.date(w.published_at))}${w.comments ? ' · ' + esc(commentsLabel(w.comments)) : ''}</p>
+    </a>`;
+
+  // Writers' plain text → safe HTML: blank lines split paragraphs, "## " is a heading, "> " a quotation
+  const renderBody = (text) => String(text || '').split(/\n\s*\n/).map((block) => {
+    const b = block.trim();
+    if (!b) return '';
+    if (/^#{1,3}\s/.test(b)) return `<h2>${esc(b.replace(/^#{1,3}\s+/, ''))}</h2>`;
+    if (/^>\s?/.test(b)) return `<blockquote>${esc(b.replace(/^>\s?/gm, '')).replace(/\n/g, '<br>')}</blockquote>`;
+    return `<p>${esc(b).replace(/\n/g, '<br>')}</p>`;
+  }).join('');
+
+  // Discussion under a work ("work:12") or one of the site's own posts ("post:<slug>")
+  async function comments(el, target) {
+    el.innerHTML = `<div class="wrap narrow"><h2 class="comments-h">${t('c.h')}</h2><ol class="comment-list" aria-live="polite"><li class="muted">${t('loading')}</li></ol><div class="comment-form"></div></div>`;
+    const list = el.querySelector('.comment-list');
+    const form = el.querySelector('.comment-form');
+    const user = await me();
+    let data = { comments: [], can_moderate: false };
+    const row = (c) => `<li class="comment${c.status === 'hidden' ? ' is-hidden' : ''}" data-id="${c.id}">
+        <p class="comment-meta"><a href="${authorUrl(c.author.slug)}">${esc(c.author.name)}</a> · ${esc(T.date(c.created_at))}${c.status === 'hidden' ? ` · <em>${t('c.hidden')}</em>` : ''}</p>
+        <div class="comment-body">${renderBody(c.body)}</div>
+        <p class="comment-actions">
+          ${c.mine ? `<button type="button" class="link-btn" data-act="delete">${t('delete')}</button>` : user ? `<button type="button" class="link-btn" data-act="report">${t('c.report')}</button>` : ''}
+          ${data.can_moderate ? `<button type="button" class="link-btn" data-act="${c.status === 'hidden' ? 'show' : 'hide'}">${t(c.status === 'hidden' ? 'c.show' : 'c.hide')}</button>` : ''}
+        </p></li>`;
+    const draw = () => { list.innerHTML = data.comments.length ? data.comments.map(row).join('') : `<li class="muted">${t('c.empty')}</li>`; };
+    try { data = await api('/comments?target=' + encodeURIComponent(target)); } catch (e) { /* show an empty list */ }
+    draw();
+    if (user) {
+      form.innerHTML = `<form><label class="sr-only" for="c-text">${t('c.h')}</label>
+        <textarea id="c-text" rows="4" maxlength="4000" required placeholder="${esc(t('c.ph'))}"></textarea>
+        <p class="form-msg" role="alert"></p><button class="btn btn-primary">${t('c.post')}</button></form>`;
+      const f = form.querySelector('form');
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ta = f.querySelector('textarea'); const msg = f.querySelector('.form-msg'); const btn = f.querySelector('button');
+        btn.disabled = true; msg.textContent = '';
+        try {
+          const r = await api('/comments', { body: { target, body: ta.value } });
+          data.comments.push(r.comment); draw(); ta.value = '';
+        } catch (err) { msg.textContent = err.message; }
+        btn.disabled = false;
+      });
+    } else {
+      form.innerHTML = `<p class="signin-note">${t('c.signin', { next: encodeURIComponent(location.pathname.replace(/^\//, '') + location.search) })}</p>`;
+    }
+    list.addEventListener('click', async (e) => {
+      const b = e.target.closest('button[data-act]');
+      if (!b) return;
+      const li = b.closest('li'); const id = li.dataset.id; const act = b.dataset.act;
+      try {
+        if (act === 'delete') {
+          if (!confirm(t('c.delete_q'))) return;
+          await api('/comments/' + id, { method: 'DELETE', body: {} });
+          data.comments = data.comments.filter((c) => String(c.id) !== id);
+        } else if (act === 'report') {
+          const reason = prompt(t('c.report_q'));
+          if (reason === null) return;
+          await api('/comments/' + id + '/report', { body: { reason } });
+          b.replaceWith(Object.assign(document.createElement('span'), { className: 'muted', textContent: t('c.reported') }));
+          return;
+        } else {
+          await api('/editor/comments/' + id, { body: { action: act } });
+          data.comments.find((c) => String(c.id) === id).status = act === 'hide' ? 'hidden' : 'visible';
+        }
+        draw();
+      } catch (err) { alert(err.message); }
+    });
+  }
+
+  window.SITE = { esc, clean, niceTitle, fmtDate, data, catName, kind, readMeta, thumb, postUrl, card, reveal, t, T, api, me, workCard, workUrl, authorUrl, renderBody, comments, commentsLabel };
   document.addEventListener('DOMContentLoaded', () => reveal());
 })();

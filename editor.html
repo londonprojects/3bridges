@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor’s desk — Three Bridges</title>
+<meta name="description" content="Review works and reported comments.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="pages.css?v=4">
+<link rel="stylesheet" href="community.css?v=1">
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_tG9FdZwJuqq6LUNSVPsPCYJLr9zYkLRtEAjbL9UuqR2D', {
+        api_host: '/q3', // our own domain: the Worker (worker/index.js) forwards it to PostHog EU, so ad blockers don't drop it
+        ui_host: 'https://eu.posthog.com',
+        defaults: '2026-08-30',
+        cookieless_mode: 'always',
+        person_profiles: 'never',
+        disable_session_recording: true,
+    })
+</script>
+</head>
+<body data-page="account">
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero"><div class="wrap narrow"><h1 data-i18n="ed.h">Editor’s desk</h1><p class="page-lede" data-i18n="ed.lede">Works waiting for review, and comments readers have reported.</p></div></section>
+  <section class="listing"><div class="wrap narrow" id="desk"><p class="muted" data-i18n="loading">Loading…</p></div></section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="i18n.js?v=1"></script>
+<script src="site.js?v=4"></script>
+<script>
+(function () {
+  const { api, me, t, T, esc, workUrl, authorUrl, renderBody } = window.SITE;
+  T.apply();
+  const desk = document.getElementById('desk');
+  const targetLink = (target) => target.startsWith('work:') ? 'work.html?id=' + target.slice(5) : 'post.html?p=' + target.slice(5);
+
+  async function draw() {
+    let d;
+    try { d = await api('/editor/queue'); } catch (e) { desk.innerHTML = `<p class="notice">${e.status === 401 ? t('err.sign_in') + ' <a href="account.html?next=editor.html">' + t('nav.signin') + '</a>' : t('ed.only')}</p>`; return; }
+    desk.innerHTML = `<h2 class="section-sub">${t('ed.queue')} (${d.works.length})</h2>
+      ${d.works.length ? d.works.map((w) => `<article class="review" data-id="${w.id}" lang="${w.lang === 'zh' ? 'zh-Hans' : 'en'}">
+        <p class="eyebrow">${esc(t('cat.' + w.category))} · ${w.lang === 'zh' ? '中文' : 'English'} · ${esc(t('ed.submitted', { date: T.date(w.submitted_at) }))}</p>
+        <h3>${esc(w.title)}</h3>
+        <p class="meta">${t('by')} <a href="${authorUrl(w.author.slug)}">${esc(w.author.name)}</a></p>
+        ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
+        <details><summary>${t('ed.read')}</summary><div class="article-body review-body" data-body></div></details>
+        <label>${t('ed.note')}<textarea rows="2" maxlength="1000"></textarea></label>
+        <p class="form-msg" role="alert"></p>
+        <div class="form-actions"><button class="btn btn-primary" data-act="publish">${t('ed.publish')}</button><button class="btn btn-outline" data-act="reject">${t('ed.reject')}</button></div>
+      </article>`).join('') : `<p class="muted">${t('ed.none')}</p>`}
+      <h2 class="section-sub">${t('ed.reported')}</h2>
+      ${d.reported_comments.length ? d.reported_comments.map((c) => `<article class="review" data-comment="${c.id}">
+        <p class="meta"><a href="${authorUrl(c.author_slug)}">${esc(c.author_name)}</a> · ${esc(T.date(c.created_at))} · <a href="${targetLink(c.target)}">${esc(c.target)}</a> · <strong>${esc(t('ed.reports', { n: c.reports }))}</strong>${c.reasons ? ': ' + esc(c.reasons) : ''}</p>
+        <div class="comment-body">${renderBody(c.body)}</div>
+        <div class="form-actions"><button class="btn btn-primary" data-cact="hide">${t('c.hide')}</button><button class="btn btn-outline" data-cact="dismiss">${t('ed.dismiss')}</button></div>
+      </article>`).join('') : `<p class="muted">${t('ed.no_reports')}</p>`}`;
+  }
+  desk.addEventListener('toggle', async (e) => {
+    const det = e.target; if (det.tagName !== 'DETAILS' || !det.open) return;
+    const art = det.closest('[data-id]'); const b = det.querySelector('[data-body]');
+    if (b.dataset.loaded) return;
+    b.dataset.loaded = '1';
+    try { b.innerHTML = renderBody((await api('/works/' + art.dataset.id)).work.body); } catch (err) { b.textContent = err.message; }
+  }, true);
+  desk.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const art = b.closest('article'); const msg = art.querySelector('.form-msg');
+    try {
+      if (b.dataset.act) await api('/editor/works/' + art.dataset.id, { body: { action: b.dataset.act, note: art.querySelector('textarea').value } });
+      else if (b.dataset.cact) await api('/editor/comments/' + art.dataset.comment, { body: { action: b.dataset.cact } });
+      else return;
+      draw();
+    } catch (err) { if (msg) msg.textContent = err.message; else alert(err.message); }
+  });
+  me().then(() => draw());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write for us — Three Bridges</title>
+<meta name="description" content="Write an essay, story, poem or book chapter for Three Bridges, in English or Chinese.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="pages.css?v=4">
+<link rel="stylesheet" href="community.css?v=1">
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_tG9FdZwJuqq6LUNSVPsPCYJLr9zYkLRtEAjbL9UuqR2D', {
+        api_host: '/q3', // our own domain: the Worker (worker/index.js) forwards it to PostHog EU, so ad blockers don't drop it
+        ui_host: 'https://eu.posthog.com',
+        defaults: '2026-08-30',
+        cookieless_mode: 'always',
+        person_profiles: 'never',
+        disable_session_recording: true,
+    })
+</script>
+</head>
+<body data-page="write">
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero"><div class="wrap narrow" id="write"><p class="muted" data-i18n="loading">Loading…</p></div></section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="i18n.js?v=1"></script>
+<script src="site.js?v=4"></script>
+<script>
+(function () {
+  const { api, me, t, T, esc } = window.SITE;
+  T.apply();
+  const box = document.getElementById('write');
+  const id = new URLSearchParams(location.search).get('id');
+  const CATS = ['essay', 'story', 'poetry', 'reflection', 'health', 'book'];
+
+  async function start() {
+    const u = await me();
+    if (!u) {
+      box.innerHTML = `<h1>${t('w.h_new')}</h1><p class="page-lede">${t('w.lede')}</p><p class="notice">${t('w.signin')}</p>`;
+      return;
+    }
+    let w = { title: '', summary: '', body: '', lang: T.lang, category: 'essay', status: 'draft' };
+    if (id) {
+      try { const r = await api('/works/' + encodeURIComponent(id)); if (!r.mine) throw new Error(); w = r.work; }
+      catch (e) { box.innerHTML = `<h1>${t('work.notfound')}</h1>`; return; }
+    }
+    box.innerHTML = `<h1>${t(id ? 'w.h_edit' : 'w.h_new')}</h1>
+      <p class="page-lede">${t('w.lede')}</p>
+      ${w.status !== 'draft' ? `<p class="notice"><span class="status status-${w.status}">${esc(t('status.' + w.status))}</span>
+        ${w.status === 'published' ? ' ' + t('w.published_warn') : ''}
+        ${w.editor_note && w.status === 'rejected' ? `<br><strong>${t('acct.note')}</strong> ${esc(w.editor_note)}` : ''}</p>` : ''}
+      <form id="wf" class="form-card write-form">
+        <label for="title">${t('w.title')}</label><input id="title" maxlength="200" required>
+        <label for="summary">${t('w.summary')}</label><input id="summary" maxlength="500">
+        <div class="form-row">
+          <div><label for="wlang">${t('w.lang')}</label><select id="wlang"><option value="en">English</option><option value="zh" lang="zh-Hans">中文</option></select></div>
+          <div><label for="cat">${t('w.cat')}</label><select id="cat">${CATS.map((c) => `<option value="${c}">${esc(t('cat.' + c))}</option>`).join('')}</select></div>
+        </div>
+        <label for="body">${t('w.body')}</label>
+        <p class="fine">${t('w.body_help')}</p>
+        <textarea id="body" rows="22" maxlength="200000"></textarea>
+        <p class="fine" id="count"></p>
+        <p class="fine">${t('w.guidelines')}</p>
+        <p class="form-msg" role="status"></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="save">${t('w.save')}</button>
+          <button class="btn btn-primary" id="submit">${t('w.submit')}</button>
+          ${id ? `<button type="button" class="link-btn danger" id="del">${t('delete')}</button>` : ''}
+        </div>
+      </form>`;
+    const f = document.getElementById('wf');
+    f.title.value = w.title; f.summary.value = w.summary; f.body.value = w.body; f.wlang.value = w.lang; f.cat.value = w.category;
+    const count = () => { document.getElementById('count').textContent = t('w.words', { n: f.body.value.trim().length }); };
+    f.body.addEventListener('input', count); count();
+    let workId = id;
+    const msg = f.querySelector('.form-msg');
+    async function save(submit) {
+      msg.textContent = '';
+      const body = { title: f.title.value, summary: f.summary.value, body: f.body.value, lang: f.wlang.value, category: f.cat.value, submit };
+      f.querySelectorAll('button').forEach((b) => (b.disabled = true));
+      try {
+        const r = workId ? await api('/works/' + workId, { method: 'PUT', body }) : await api('/works', { body });
+        if (!workId) { workId = r.work.id; history.replaceState(null, '', 'write.html?id=' + workId); }
+        msg.textContent = t(r.work.status === 'submitted' ? 'w.submitted' : 'w.saved');
+      } catch (err) { msg.textContent = err.message; }
+      f.querySelectorAll('button').forEach((b) => (b.disabled = false));
+    }
+    document.getElementById('save').addEventListener('click', () => { if (f.title.reportValidity()) save(false); });
+    f.addEventListener('submit', (e) => { e.preventDefault(); save(true); });
+    const del = document.getElementById('del');
+    if (del) del.addEventListener('click', async () => {
+      if (!confirm(t('w.delete_q'))) return;
+      try { await api('/works/' + workId, { method: 'DELETE', body: {} }); location.href = 'account.html'; } catch (err) { msg.textContent = err.message; }
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>

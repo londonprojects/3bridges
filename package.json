@@ -1,0 +1,17 @@
+{
+  "name": "3bridges",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply 3bridges --local",
+    "db:migrate:remote": "wrangler d1 migrations apply 3bridges --remote",
+    "deploy": "wrangler d1 migrations apply 3bridges --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.4.9",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.154.0"
+  }
+}

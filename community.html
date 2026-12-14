@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community works — Three Bridges</title>
+<meta name="description" content="Essays, stories, poems and reflections in English and Chinese, written by Three Bridges readers and reviewed by our editors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="pages.css?v=4">
+<link rel="stylesheet" href="community.css?v=1">
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_tG9FdZwJuqq6LUNSVPsPCYJLr9zYkLRtEAjbL9UuqR2D', {
+        api_host: '/q3', // our own domain: the Worker (worker/index.js) forwards it to PostHog EU, so ad blockers don't drop it
+        ui_host: 'https://eu.posthog.com',
+        defaults: '2026-08-30',
+        cookieless_mode: 'always',
+        person_profiles: 'never',
+        disable_session_recording: true,
+    })
+</script>
+</head>
+<body data-page="community">
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="community.eyebrow">Community</p>
+      <h1 data-i18n-html="community.h">Works by our readers, <em>for our readers.</em></h1>
+      <p class="page-lede" data-i18n="community.lede">Essays, stories, poems and reflections in English and Chinese – each one read by our editors before it appears here.</p>
+      <p><a class="btn btn-primary" href="write.html" data-i18n="community.write">Write for us</a></p>
+    </div>
+  </section>
+
+  <section class="listing">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="chips" role="tablist"></div>
+        <div class="toolbar-right">
+          <label class="select"><span class="sr-only" data-i18n="w.lang">Language</span>
+            <select id="lang"><option value="" data-i18n="lang.all">Both languages</option><option value="en" data-i18n="lang.en">English</option><option value="zh" lang="zh-Hans">中文</option></select>
+          </label>
+          <label class="search"><span class="sr-only" data-i18n-ph="community.search">Search</span>
+            <input id="q" type="search" data-i18n-ph="community.search" placeholder="Search titles, summaries and authors"></label>
+        </div>
+      </div>
+      <p class="result-count" id="count" aria-live="polite"></p>
+      <div class="post-grid" id="grid"></div>
+      <div class="more-wrap"><button class="btn btn-outline" id="more" hidden data-i18n="community.more">Show more</button></div>
+      <p class="empty" id="empty" hidden data-i18n-html="community.empty"></p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="i18n.js?v=1"></script>
+<script src="site.js?v=4"></script>
+<script>
+(function () {
+  const { api, workCard, t, T, esc } = window.SITE;
+  T.apply();
+  const CATS = ['all', 'essay', 'story', 'poetry', 'reflection', 'health', 'book'];
+  const params = new URLSearchParams(location.search);
+  let cat = CATS.includes(params.get('c')) ? params.get('c') : 'all';
+  let lang = ['en', 'zh'].includes(params.get('l')) ? params.get('l') : '';
+  let q = params.get('q') || '';
+  let offset = 0; let works = [];
+  const grid = document.getElementById('grid');
+  const chips = document.getElementById('chips');
+  const langSel = document.getElementById('lang');
+  const qIn = document.getElementById('q');
+  langSel.value = lang; qIn.value = q;
+  chips.innerHTML = CATS.map((c) => `<button role="tab" data-c="${c}" aria-selected="${c === cat}">${esc(t('cat.' + c))}</button>`).join('');
+
+  async function load(reset) {
+    if (reset) { offset = 0; works = []; }
+    const p = new URLSearchParams({ limit: 24, offset });
+    if (cat !== 'all') p.set('cat', cat);
+    if (lang) p.set('lang', lang);
+    if (q) p.set('q', q);
+    const url = new URLSearchParams();
+    if (cat !== 'all') url.set('c', cat); if (lang) url.set('l', lang); if (q) url.set('q', q);
+    history.replaceState(null, '', url.toString() ? '?' + url : location.pathname);
+    try {
+      const d = await api('/works?' + p);
+      works = works.concat(d.works); offset += d.works.length;
+      grid.innerHTML = works.map((w) => workCard(w)).join('');
+      document.getElementById('more').hidden = !d.more;
+      document.getElementById('empty').hidden = works.length > 0;
+      document.getElementById('count').textContent = works.length === 1 ? t('community.count1') : t('community.count', { n: works.length + (d.more ? '+' : '') });
+    } catch (e) {
+      grid.innerHTML = `<p class="form-msg">${esc(e.message)}</p>`;
+    }
+  }
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-c]'); if (!b) return;
+    cat = b.dataset.c;
+    chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', x === b));
+    load(true);
+  });
+  langSel.addEventListener('change', () => { lang = langSel.value; load(true); });
+  let timer;
+  qIn.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { q = qIn.value.trim(); load(true); }, 300); });
+  document.getElementById('more').addEventListener('click', () => load(false));
+  load(true);
+})();
+</script>
+</body>
+</html>

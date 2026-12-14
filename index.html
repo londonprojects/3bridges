@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FTL — For Truth &amp; Life</title>
-<meta name="description" content="Fang Tianliang: news, stories, books and wellness through the lens of civilizational reflection.">
+<title>Three Bridges — Read, discuss and write · 三桥</title>
+<meta name="description" content="Three Bridges (三桥) is an open platform for readers and writers in English and Chinese: read, discuss and publish your own work, alongside videos, stories and books by founding author Fang Tianliang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="community.css?v=1">
 <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_tG9FdZwJuqq6LUNSVPsPCYJLr9zYkLRtEAjbL9UuqR2D', {
@@ -31,14 +32,14 @@
   <section class="pause-hero">
     <div class="wrap pause-grid">
       <div class="pause-copy">
-        <p class="pause-intro">The world urges us to go faster,<br>higher and stronger.<br>Few invite us to pause.</p>
-        <h1>Pause. Take a moment to think.</h1>
-        <p class="pause-lede">Explore traditional wisdom.<br>Reflect on modern civilisation.</p>
-        <p class="pause-feat">Featured Works</p>
-        <nav class="pause-links" aria-label="Featured works">
-          <a href="works.html?c=watch">Videos</a>
-          <a href="works.html?c=audiobooks">Audiobooks</a>
-          <a href="works.html?c=books">Books</a>
+        <p class="pause-intro" data-i18n-html="home.intro">The world urges us to go faster,<br>higher and stronger.<br>Few invite us to pause.</p>
+        <h1 data-i18n="home.h1">Pause. Take a moment to think.</h1>
+        <p class="pause-lede" data-i18n-html="home.lede">Read, discuss and write together.<br>Explore traditional wisdom. Reflect on modern civilisation.</p>
+        <p class="pause-feat" data-i18n="home.feat">Start here</p>
+        <nav class="pause-links" aria-label="Start here" data-i18n-aria="home.feat">
+          <a href="community.html" data-i18n="home.feat.community">Community works</a>
+          <a href="write.html" data-i18n="home.feat.write">Write for us</a>
+          <a href="works.html?c=watch" data-i18n="home.feat.videos">Videos</a>
         </nav>
       </div>
       <a class="pause-video" href="works.html?c=watch">
@@ -53,21 +54,34 @@
 
   <section class="community">
     <div class="wrap">
-      <h2 class="community-title">Works &amp; Community</h2>
+      <h2 class="community-title" data-i18n-html="home.cards">Works &amp; Community</h2>
       <div class="community-cards">
+        <a class="community-card" href="community.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="15" r="5"/><circle cx="12" cy="19" r="4"/><circle cx="36" cy="19" r="4"/><path d="M14 38c0-6 4-11 10-11s10 5 10 11M4 38c0-5 3-9 8-9 2 0 3 .5 4 1M44 38c0-5-3-9-8-9-2 0-3 .5-4 1"/></svg>
+          <h3 data-i18n-html="home.card1.h">Community Works</h3><p data-i18n="home.card1.p">Essays, stories and poems by our readers</p>
+        </a>
+        <a class="community-card" href="write.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M38 6 20 24l-4 10 10-4L44 12zM20 24l6 6M10 42h18"/></svg>
+          <h3 data-i18n-html="home.card2.h">Write &amp; Publish</h3><p data-i18n="home.card2.p">Share your work – our editors review it and help it reach readers</p>
+        </a>
         <a class="community-card" href="works.html">
           <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v26c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v26"/></svg>
-          <h3>Fang Tianliang’s Works</h3><p>Read and watch</p>
-        </a>
-        <a class="community-card" href="membership.html">
-          <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="15" r="5"/><circle cx="12" cy="19" r="4"/><circle cx="36" cy="19" r="4"/><path d="M14 38c0-6 4-11 10-11s10 5 10 11M4 38c0-5 3-9 8-9 2 0 3 .5 4 1M44 38c0-5-3-9-8-9-2 0-3 .5-4 1"/></svg>
-          <h3>3B Community</h3><p>Comments and suggestions</p>
-        </a>
-        <a class="community-card" href="reading.html">
-          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M38 6 20 24l-4 10 10-4L44 12zM20 24l6 6M10 42h18"/></svg>
-          <h3>New Voices</h3><p>Community recommendations and editorial review</p>
+          <h3 data-i18n-html="home.card3.h">Fang Tianliang’s Works</h3><p data-i18n="home.card3.p">Videos, stories and books from our founding author</p>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- LATEST FROM THE COMMUNITY (filled in from /api/works) -->
+  <section class="latest-community" id="latest">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow" data-i18n="home.latest.eyebrow">From the community</p>
+        <h2 data-i18n="home.latest.h">New voices</h2>
+      </header>
+      <div class="post-grid post-grid-3" id="latest-grid"></div>
+      <p class="empty" id="latest-empty" hidden data-i18n="home.latest.empty">The first community works are on their way. Yours could be one of them.</p>
+      <a href="community.html" class="link-arrow" data-i18n="home.latest.all">See all community works</a>
     </div>
   </section>
 
@@ -75,14 +89,29 @@
   <section class="manifesto">
     <div class="wrap manifesto-grid">
       <div class="manifesto-name">
-        <span class="kicker">Welcome to</span>
-        <h2>Fang Tianliang</h2>
-        <p class="equation">FTL = <span>Fang Tian Liang</span> = <span>For Truth &amp; Life</span></p>
+        <span class="kicker" data-i18n="home.welcome">Welcome to</span>
+        <h2 data-i18n="home.name">Three Bridges</h2>
+        <p class="equation" data-i18n-html="home.bridges">East <span>&amp;</span> West · Tradition <span>&amp;</span> Modernity · Science <span>&amp;</span> Faith</p>
       </div>
-      <blockquote>
-        May we pause amid the noise, discover wisdom through stories,
-        see truth through reflection, and find our way home — <em>together.</em>
+      <blockquote data-i18n-html="home.quote">
+        An open home for readers and writers. May we pause amid the noise, share what we have learned, listen to one another – and find our way home <em>together.</em>
       </blockquote>
+    </div>
+  </section>
+
+  <!-- HOW TO BECOME AN AUTHOR -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow" data-i18n="home.how.eyebrow">Become an author</p>
+        <h2 data-i18n-html="home.how.h">From reader to author, <em>in three steps.</em></h2>
+      </header>
+      <ol class="how-steps">
+        <li><span class="num">1</span><h3 data-i18n="home.how.1h">Join</h3><p data-i18n="home.how.1p">Sign in with your email – no password. Comment and join the discussion.</p></li>
+        <li><span class="num">2</span><h3 data-i18n="home.how.2h">Write</h3><p data-i18n="home.how.2p">Write an essay, story, poem or book chapter, in English or Chinese.</p></li>
+        <li><span class="num">3</span><h3 data-i18n="home.how.3h">Publish</h3><p data-i18n="home.how.3p">Our editors read every piece and publish it under your name, on your own author page.</p></li>
+      </ol>
+      <a href="write.html" class="btn btn-primary" data-i18n="home.how.cta">Start writing</a>
     </div>
   </section>
 
@@ -90,15 +119,15 @@
   <section class="pillars" id="works">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Our Works</p>
-        <h2>Five paths to reflection</h2>
+        <p class="eyebrow" data-i18n="home.pillars.eyebrow">From our founding author</p>
+        <h2 data-i18n="home.pillars.h">Five paths to reflection</h2>
       </header>
       <ol class="pillar-list">
-        <li><a href="#watch"><span class="num">01</span><span class="label">Watch</span><span class="desc">News &amp; history, reinterpreted</span></a></li>
-        <li><a href="#listen"><span class="num">02</span><span class="label">Listen</span><span class="desc">Real stories, timeless lessons</span></a></li>
-        <li><a href="#read"><span class="num">03</span><span class="label">Read</span><span class="desc">Books beyond the headlines</span></a></li>
-        <li><a href="#health"><span class="num">04</span><span class="label">Health</span><span class="desc">Body, mind and life in balance</span></a></li>
-        <li><a href="#reading"><span class="num">05</span><span class="label">Grow</span><span class="desc">One book, a circle of readers</span></a></li>
+        <li><a href="#watch"><span class="num">01</span><span class="label" data-i18n="home.p1">Watch</span><span class="desc" data-i18n-html="home.p1d">News &amp; history, reinterpreted</span></a></li>
+        <li><a href="#listen"><span class="num">02</span><span class="label" data-i18n="home.p2">Listen</span><span class="desc" data-i18n="home.p2d">Real stories, timeless lessons</span></a></li>
+        <li><a href="#read"><span class="num">03</span><span class="label" data-i18n="home.p3">Read</span><span class="desc" data-i18n="home.p3d">Books beyond the headlines</span></a></li>
+        <li><a href="#health"><span class="num">04</span><span class="label" data-i18n="home.p4">Health</span><span class="desc" data-i18n="home.p4d">Body, mind and life in balance</span></a></li>
+        <li><a href="#reading"><span class="num">05</span><span class="label" data-i18n="home.p5">Grow</span><span class="desc" data-i18n="home.p5d">One book, a circle of readers</span></a></li>
       </ol>
     </div>
   </section>
@@ -107,19 +136,19 @@
   <section class="feature" id="watch">
     <div class="wrap feature-grid">
       <div class="feature-copy">
-        <p class="eyebrow"><span class="num">01</span> Watch Videos</p>
-        <h2>News records the present. <em>Reflection reveals the future.</em></h2>
-        <p>Every day, the world gives us news. FTL asks what lies behind it — what it reveals about human nature, and what it tells us about civilization. We reinterpret news, technology, history and life.</p>
-        <a href="works.html?c=watch" class="link-arrow">Explore videos</a>
+        <p class="eyebrow" data-i18n-html="home.watch.eyebrow"><span class="num">01</span> Watch Videos</p>
+        <h2 data-i18n-html="home.watch.h">News records the present. <em>Reflection reveals the future.</em></h2>
+        <p data-i18n="home.watch.p">Every day, the world gives us news. FTL asks what lies behind it — what it reveals about human nature, and what it tells us about civilization. We reinterpret news, technology, history and life.</p>
+        <a href="works.html?c=watch" class="link-arrow" data-i18n="home.watch.a">Explore videos</a>
       </div>
       <div class="cards">
         <a class="card card-lg" href="post.html?p=watch-video-l2-from-hunter-to-gatekeeper-why-has-bessent-taken-a-stand-against-his-past">
-          <div class="thumb"><img src="https://static.wixstatic.com/media/347763_5a2d9472346b43e49a662738a0978cf0~mv2.png/v1/fill/w_960,h_540,al_c,q_85/347763_5a2d9472346b43e49a662738a0978cf0~mv2.png" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="tag">Featured</span></div>
+          <div class="thumb"><img src="https://static.wixstatic.com/media/347763_5a2d9472346b43e49a662738a0978cf0~mv2.png/v1/fill/w_960,h_540,al_c,q_85/347763_5a2d9472346b43e49a662738a0978cf0~mv2.png" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="tag" data-i18n="tag.featured">Featured</span></div>
           <h3>From Hunter to Gatekeeper: Why Has Bessent Taken a Stand Against His Past?</h3>
           <p class="meta">Video · 6 Aug 2026</p>
         </a>
         <a class="card" href="post.html?p=bk05-watch-video-l2-a-warning-from-an-extraterrestrial-civilization-we-are-taking-an-exam">
-          <div class="thumb"><img src="https://static.wixstatic.com/media/347763_9a31fa0a21f7422fbf2e5a06cc846477~mv2.png/v1/fill/w_960,h_540,al_c,q_85/347763_9a31fa0a21f7422fbf2e5a06cc846477~mv2.png" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="tag tag-light">Latest</span></div>
+          <div class="thumb"><img src="https://static.wixstatic.com/media/347763_9a31fa0a21f7422fbf2e5a06cc846477~mv2.png/v1/fill/w_960,h_540,al_c,q_85/347763_9a31fa0a21f7422fbf2e5a06cc846477~mv2.png" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="tag tag-light" data-i18n="tag.latest">Latest</span></div>
           <h3>A Warning from an Extraterrestrial Civilization — We Are Taking an Exam</h3>
           <p class="meta">Video · 5 Aug 2026</p>
         </a>
@@ -136,16 +165,16 @@
   <section class="feature feature-dark" id="listen">
     <div class="wrap feature-grid reverse">
       <div class="feature-copy">
-        <p class="eyebrow"><span class="num">02</span> Listen to Stories</p>
-        <h2>Real stories. Real lives. <em>Timeless lessons.</em></h2>
-        <p>Through real human stories, we search for the deeper meaning of life. Listen to the experiences of others, reflect on their choices, and discover new perspectives on your own.</p>
-        <a href="works.html?c=stories" class="link-arrow">Listen to stories</a>
+        <p class="eyebrow" data-i18n-html="home.listen.eyebrow"><span class="num">02</span> Listen to Stories</p>
+        <h2 data-i18n-html="home.listen.h">Real stories. Real lives. <em>Timeless lessons.</em></h2>
+        <p data-i18n="home.listen.p">Through real human stories, we search for the deeper meaning of life. Listen to the experiences of others, reflect on their choices, and discover new perspectives on your own.</p>
+        <a href="works.html?c=stories" class="link-arrow" data-i18n="home.listen.a">Listen to stories</a>
       </div>
       <div class="episodes">
         <a class="episode" href="post.html?p=the-afternoon-no-one-was-watching-am-i-still-a-good-person">
           <img class="ep-art" src="https://static.wixstatic.com/media/347763_b6d50e40f2534e43ad149dfb4671157c~mv2.png/v1/fill/w_960,h_540,al_c,q_85/347763_b6d50e40f2534e43ad149dfb4671157c~mv2.png" alt="" loading="lazy">
           <div>
-            <span class="tag">Featured</span>
+            <span class="tag" data-i18n="tag.featured">Featured</span>
             <h3>The Afternoon No One Was Watching: Am I Still a Good Person?</h3>
             <p class="ep-desc">An eighteen-year-old finds a bag holding 380,000 yuan in a park with no cameras — and chooses to wait for its owner.</p>
           </div>
@@ -153,7 +182,7 @@
         <a class="episode" href="post.html?p=100-guidelines-for-modern-people-hold-up-the-mirror-first">
           <img class="ep-art" src="https://static.wixstatic.com/media/347763_97d1ce5569284adbb5009b8dfd4e77c6~mv2.png/v1/fill/w_960,h_540,al_c,q_85/347763_97d1ce5569284adbb5009b8dfd4e77c6~mv2.png" alt="" loading="lazy">
           <div>
-            <span class="tag tag-light">Latest</span>
+            <span class="tag tag-light" data-i18n="tag.latest">Latest</span>
             <h3>100 Guidelines for Modern People: Hold Up the Mirror First</h3>
             <p class="ep-desc">Keeping promises, respecting others, acting honestly — civilization takes shape in small, everyday choices.</p>
           </div>
@@ -180,21 +209,21 @@
   <section class="feature" id="read">
     <div class="wrap feature-grid">
       <div class="feature-copy">
-        <p class="eyebrow"><span class="num">03</span> Read Books</p>
-        <h2>Books invite us to look <em>beyond the headlines.</em></h2>
-        <p>Through history, human stories and traditional wisdom, we explore modern civilization and life's deeper questions.</p>
-        <a href="works.html?c=books" class="link-arrow">Read more books</a>
+        <p class="eyebrow" data-i18n-html="home.read.eyebrow"><span class="num">03</span> Read Books</p>
+        <h2 data-i18n-html="home.read.h">Books invite us to look <em>beyond the headlines.</em></h2>
+        <p data-i18n="home.read.p">Through history, human stories and traditional wisdom, we explore modern civilization and life's deeper questions.</p>
+        <a href="works.html?c=books" class="link-arrow" data-i18n="home.read.a">Read more books</a>
       </div>
       <div class="covers">
         <a class="cover" href="post.html?p=what-can-we-learn-from-benjamin-franklin-volume-1-13-virtues-practical-wisdom-for-a-bett">
           <img src="https://static.wixstatic.com/media/0d6b5a_27445a7e41b34e5f887992d8453d8c2f~mv2.png/v1/fill/w_480,h_720,al_c,q_85/0d6b5a_27445a7e41b34e5f887992d8453d8c2f~mv2.png" alt="Cover: What Can We Learn from Benjamin Franklin?" loading="lazy">
-          <span class="book-tag">Featured</span>
+          <span class="book-tag" data-i18n="tag.featured">Featured</span>
           <h3>What Can We Learn from Benjamin Franklin?</h3>
           <p class="meta">13 virtues &amp; practical wisdom · 95 min read</p>
         </a>
         <a class="cover" href="post.html?p=when-you-no-longer-want-to-live-us02">
           <img src="https://static.wixstatic.com/media/0d6b5a_4d22db108ca94d128beeba0e408892de~mv2.png/v1/fill/w_480,h_720,al_c,q_85/0d6b5a_4d22db108ca94d128beeba0e408892de~mv2.png" alt="Cover: When You No Longer Want to Live" loading="lazy">
-          <span class="book-tag">Latest</span>
+          <span class="book-tag" data-i18n="tag.latest">Latest</span>
           <h3>When You No Longer Want to Live</h3>
           <p class="meta">A book that stands beside you · 38 min read</p>
         </a>
@@ -216,9 +245,9 @@
   <section class="health" id="health">
     <div class="wrap">
       <div class="health-head">
-        <p class="eyebrow"><span class="num">04</span> Health &amp; Wellness</p>
-        <h2>Health is not just the <em>absence of disease.</em></h2>
-        <p>Modern medicine treats illness. Traditional wisdom explores the balance of body, mind and life. Here, we bring both perspectives together to explore healthier living.</p>
+        <p class="eyebrow" data-i18n-html="home.health.eyebrow"><span class="num">04</span> Health &amp; Wellness</p>
+        <h2 data-i18n-html="home.health.h">Health is not just the <em>absence of disease.</em></h2>
+        <p data-i18n="home.health.p">Modern medicine treats illness. Traditional wisdom explores the balance of body, mind and life. Here, we bring both perspectives together to explore healthier living.</p>
       </div>
       <div class="health-grid">
         <a class="h-card" href="post.html?p=cough-for-three-weeks-the-problem-may-not-be-in-the-lungs-hw02">
@@ -246,7 +275,7 @@
           </div>
         </a>
       </div>
-      <a href="works.html?c=health" class="link-arrow">Explore health &amp; wellness</a>
+      <a href="works.html?c=health" class="link-arrow" data-i18n-html="home.health.a">Explore health &amp; wellness</a>
     </div>
   </section>
 
@@ -260,17 +289,17 @@
         </div>
       </div>
       <div class="growth-copy">
-        <p class="eyebrow"><span class="num">05</span> Inner Growth · Online Reading Together</p>
-        <h2>One book. A circle of readers. <em>A shared journey.</em></h2>
-        <p class="pull">A book read alone can bring knowledge. Read together, it may change a life.</p>
-        <p>This is more than reading aloud. It is a journey of companionship, shared reflection and growth — where we hope more people find friendship, find direction, and discover their own way home.</p>
-        <a href="reading.html" class="btn btn-primary">Join the inner growth</a>
+        <p class="eyebrow" data-i18n-html="home.growth.eyebrow"><span class="num">05</span> Inner Growth · Online Reading Together</p>
+        <h2 data-i18n-html="home.growth.h">One book. A circle of readers. <em>A shared journey.</em></h2>
+        <p class="pull" data-i18n="home.growth.pull">A book read alone can bring knowledge. Read together, it may change a life.</p>
+        <p data-i18n="home.growth.p">This is more than reading aloud. It is a journey of companionship, shared reflection and growth — where we hope more people find friendship, find direction, and discover their own way home.</p>
+        <a href="reading.html" class="btn btn-primary" data-i18n="home.growth.a">Join the inner growth</a>
       </div>
     </div>
     <div class="wrap">
       <ul class="growth-list">
-        <li><a href="post.html?p=accompanying-a-new-practitioner-in-fa-study-experiences-and-reflections-ig07"><span class="gl-tag">Featured</span><span class="gl-title">Accompanying a New Practitioner in Fa Study: Experiences and Reflections</span><span class="gl-meta">8 min read</span></a></li>
-        <li><a href="post.html?p=on-the-content-of-group-fa-study-and-my-experience-in-hong-kong-ig-08"><span class="gl-tag">Latest</span><span class="gl-title">On the Content of Group Fa Study and My Experience in Hong Kong</span><span class="gl-meta">7 min read</span></a></li>
+        <li><a href="post.html?p=accompanying-a-new-practitioner-in-fa-study-experiences-and-reflections-ig07"><span class="gl-tag" data-i18n="tag.featured">Featured</span><span class="gl-title">Accompanying a New Practitioner in Fa Study: Experiences and Reflections</span><span class="gl-meta">8 min read</span></a></li>
+        <li><a href="post.html?p=on-the-content-of-group-fa-study-and-my-experience-in-hong-kong-ig-08"><span class="gl-tag" data-i18n="tag.latest">Latest</span><span class="gl-title">On the Content of Group Fa Study and My Experience in Hong Kong</span><span class="gl-meta">7 min read</span></a></li>
         <li><a href="post.html?p=how-overseas-chinese-can-step-out-of-truman-s-world-five-reflections-on-intellectual-freedom-ig05"><span class="gl-tag"></span><span class="gl-title">How Overseas Chinese Can Step Out of Truman’s World — Five Reflections on Intellectual Freedom</span><span class="gl-meta">55 min read</span></a></li>
         <li><a href="post.html?p=special-report-sit-by-my-side_across-from-the-chinese-embassy-in-london-a-peaceful-vigil-that-has"><span class="gl-tag"></span><span class="gl-title">Sit by My Side: A Peaceful Vigil Across from the Chinese Embassy in London, 24 Years On</span><span class="gl-meta">15 min read</span></a></li>
       </ul>
@@ -281,12 +310,12 @@
   <section class="membership" id="membership">
     <div class="wrap membership-inner">
       <div>
-        <p class="eyebrow">Membership</p>
-        <h2>Walk this path with us.</h2>
-        <p>Become a member to support FTL and keep reading, watching and growing together.</p>
+        <p class="eyebrow" data-i18n="home.member.eyebrow">Membership</p>
+        <h2 data-i18n="home.member.h">Walk this path with us.</h2>
+        <p data-i18n="home.member.p">Become a member to support Three Bridges and keep reading, writing and growing together.</p>
       </div>
       <div class="membership-cta">
-        <a class="btn btn-dark" href="membership.html">See membership plans</a>
+        <a class="btn btn-dark" href="membership.html" data-i18n="home.member.a">See membership plans</a>
       </div>
     </div>
   </section>
@@ -296,6 +325,19 @@
 <div id="site-footer"></div>
 
 <script src="data.js?v=2"></script>
-<script src="site.js?v=3"></script>
+<script src="i18n.js?v=1"></script>
+<script src="site.js?v=4"></script>
+<script>
+(function () {
+  const { api, workCard, T } = window.SITE;
+  // Readers see works in their language first; the other language follows
+  api('/works?limit=12').then(({ works }) => {
+    works.sort((a, b) => (a.lang === T.lang ? 0 : 1) - (b.lang === T.lang ? 0 : 1));
+    const grid = document.getElementById('latest-grid');
+    grid.innerHTML = works.slice(0, 3).map((w) => workCard(w)).join('');
+    document.getElementById('latest-empty').hidden = works.length > 0;
+  }).catch(() => { document.getElementById('latest-empty').hidden = false; });
+})();
+</script>
 </body>
 </html>

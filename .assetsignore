@@ -1,0 +1,19 @@
+# Files that must not be published as part of the website
+.git
+.claude
+.wrangler
+node_modules
+worker
+migrations
+test
+docs
+scripts
+package.json
+package-lock.json
+wrangler.jsonc
+vitest.config.js
+README.md
+.dev.vars
+.assetsignore
+.gitignore
+.npmrc
