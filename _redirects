@@ -19,6 +19,8 @@
 /event-details                              /reading               301
 /pricing-plans                              /membership            301
 /plans-pricing                              /membership            301
+/admin                                      /editor                302
+/admin/                                     /editor                302
 
 /post/:slug                                 /post?p=:slug          301
 /blog/*                                     /works                 301
@@ -27,3 +29,4 @@
 /group/*                                    /reading               301
 /pricing-plans/*                            /membership            301
 /plans-pricing/*                            /membership            301
+/admin/*                                    /editor                302
