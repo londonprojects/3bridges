@@ -5,7 +5,7 @@
   const page = document.body.dataset.page || '';
 
   // Three arches: the "three bridges" between East & West, tradition & modernity, science & faith
-  const LOGO = `<svg class="brand-logo brand-svg" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#a3261c"/><path d="M5 30c3-8 6-11 9-11s6 3 9 11M14 30c3-8 6-11 9-11s6 3 9 11M23 30c3-8 6-11 9-11s4 2 7 9" fill="none" stroke="#f6f1e8" stroke-width="2.2" stroke-linecap="round"/><path d="M4 31.5h36" stroke="#c09a5b" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const LOGO = `<img class="brand-logo" src="img/logo.png" alt="" width="44" height="44">`;
 
   const NAV = [
     ['community', 'community.html', 'nav.community'],
