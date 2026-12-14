@@ -29,9 +29,9 @@
     { "pattern": "www.3bridges.org.uk", "custom_domain": true }
   ],
   "vars": {
-    "MAIL_FROM": "hello@3bridges.org.uk",
-    // Comma-separated emails that become editors when they sign in (they review works and comments)
-    "EDITOR_EMAILS": ""
+    "MAIL_FROM": "hello@3bridges.org.uk"
+    // EDITOR_EMAILS (comma-separated emails that become editors when they sign in) is a Worker secret,
+    // so the addresses stay out of this repo: npx wrangler secret put EDITOR_EMAILS
   },
   "observability": { "enabled": true }
 }
