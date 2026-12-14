@@ -1,4 +1,5 @@
 // Community API: profiles, works (editors approve before anything is public) and comments.
+import { allText, saveText, textHistory, restoreText } from './sitetext.js'
 import { HttpError, startLogin, verifyLogin, currentUser, logout, sessionCookie, uniqueSlug } from './auth.js'
 
 export const CATEGORIES = ['essay', 'story', 'poetry', 'reflection', 'health', 'book']
@@ -243,6 +244,12 @@ on('POST', '/api/comments/:id/report', async ({ env, user, params, body }) => {
   await env.DB.prepare('INSERT OR IGNORE INTO reports (comment_id, user_id, reason) VALUES (?, ?, ?)').bind(c.id, user.id, oneLine(body.reason, 200)).run()
   return json({ ok: true })
 })
+
+// ---- Edit site: text editors have retyped ----
+on('GET', '/api/text', async ({ env }) => json({ text: await allText(env) }))
+on('PUT', '/api/editor/text', async ({ env, user, body }) => json(await saveText(env, requireEditor(user), body)))
+on('GET', '/api/editor/text/history', async ({ env, user }) => { requireEditor(user); return json({ history: await textHistory(env) }) })
+on('POST', '/api/editor/text/history/:id/restore', async ({ env, user, params }) => json(await restoreText(env, requireEditor(user), params.id)))
 
 /** Handles /api/* requests. Errors come back as { error: code } for the pages to translate. */
 export async function handleApi(request, env) {

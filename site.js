@@ -18,7 +18,7 @@
   const brand = (cls = '') => `
     <a href="index.html" class="brand ${cls}" aria-label="${t('brand.name')}">
       ${LOGO}
-      <span class="brand-text"><strong>${t('brand.name')}</strong><small>${t('brand.tag')}</small></span>
+      <span class="brand-text"><strong data-i18n="brand.name">${t('brand.name')}</strong><small data-i18n="brand.tag">${t('brand.tag')}</small></span>
     </a>`;
 
   const header = document.getElementById('site-header');
@@ -29,7 +29,7 @@
         ${brand()}
         <button class="menu-toggle" aria-expanded="false" aria-controls="nav">${t('nav.menu')}</button>
         <nav id="nav" class="nav">
-          ${NAV.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t(l)}</a>`).join('')}
+          ${NAV.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''} data-i18n="${l}">${t(l)}</a>`).join('')}
           <button type="button" class="lang-switch" lang="${T.lang === 'zh' ? 'en' : 'zh-Hans'}" aria-label="${t('nav.switch_label')}">${t('nav.switch')}</button>
           <a class="nav-login" id="nav-account" href="account.html"${page === 'account' ? ' aria-current="page"' : ''}>${t('nav.signin')}</a>
         </nav>
@@ -45,26 +45,26 @@
       <div class="wrap footer-grid">
         <div>
           ${brand('brand-footer')}
-          <p class="footer-note">${t('foot.note')}</p>
+          <p class="footer-note" data-i18n="foot.note">${t('foot.note')}</p>
         </div>
         <div>
-          <h4>${t('foot.community')}</h4>
-          <a href="community.html">${t('foot.browse')}</a>
-          <a href="write.html">${t('foot.write')}</a>
-          <a href="account.html">${t('foot.account')}</a>
-          <a href="reading.html">${t('foot.reading')}</a>
-          <a href="membership.html">${t('foot.membership')}</a>
+          <h4 data-i18n=\"foot.community\">${t('foot.community')}</h4>
+          <a href=\"community.html\" data-i18n=\"foot.browse\">${t('foot.browse')}</a>
+          <a href=\"write.html\" data-i18n=\"foot.write\">${t('foot.write')}</a>
+          <a href=\"account.html\" data-i18n=\"foot.account\">${t('foot.account')}</a>
+          <a href=\"reading.html\" data-i18n=\"foot.reading\">${t('foot.reading')}</a>
+          <a href=\"membership.html\" data-i18n=\"foot.membership\">${t('foot.membership')}</a>
         </div>
         <div>
-          <h4>${t('foot.ftl')}</h4>
-          <a href="works.html?c=watch">${t('foot.videos')}</a>
-          <a href="works.html?c=stories">${t('foot.stories')}</a>
-          <a href="works.html?c=books">${t('foot.books')}</a>
-          <a href="works.html?c=health">${t('foot.health')}</a>
-          <a href="works.html?c=growth">${t('foot.growth')}</a>
+          <h4 data-i18n=\"foot.ftl\">${t('foot.ftl')}</h4>
+          <a href=\"works.html?c=watch\" data-i18n=\"foot.videos\">${t('foot.videos')}</a>
+          <a href=\"works.html?c=stories\" data-i18n=\"foot.stories\">${t('foot.stories')}</a>
+          <a href=\"works.html?c=books\" data-i18n=\"foot.books\">${t('foot.books')}</a>
+          <a href=\"works.html?c=health\" data-i18n=\"foot.health\">${t('foot.health')}</a>
+          <a href=\"works.html?c=growth\" data-i18n=\"foot.growth\">${t('foot.growth')}</a>
         </div>
       </div>
-      <div class="wrap footer-base"><span>${t('foot.copy')}</span><span class="footer-legal"><a href="privacy.html">${t('foot.privacy')}</a><a href="terms.html">${t('foot.terms')}</a></span></div>
+      <div class="wrap footer-base"><span data-i18n="foot.copy">${t('foot.copy')}</span><span class="footer-legal"><a href=\"privacy.html\" data-i18n=\"foot.privacy\">${t('foot.privacy')}</a><a href=\"terms.html\" data-i18n=\"foot.terms\">${t('foot.terms')}</a></span></div>
     </footer>`;
   }
   T.apply();
@@ -94,6 +94,12 @@
   // Show the reader's name instead of "Sign in" once we know who they are
   const acct = document.getElementById('nav-account');
   if (acct) me().then((u) => { if (u) acct.textContent = u.name; });
+  // Editors get the "Edit site" button: retype any text on the page in place
+  me().then((u) => {
+    if (!u || u.role !== 'editor') return;
+    const s = document.createElement('script'); s.src = 'edit.js?v=1'; s.defer = true;
+    document.body.appendChild(s);
+  });
 
   // Mobile menu
   const mt = document.querySelector('.menu-toggle');

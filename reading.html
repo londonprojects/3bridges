@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=12">
 <link rel="stylesheet" href="pages.css?v=3">
 <link rel="stylesheet" href="community.css?v=1">
 <script>
@@ -32,9 +32,9 @@
   <section class="page-hero page-hero-split">
     <div class="wrap hero-split">
       <div>
-        <p class="eyebrow">Online Reading Together</p>
-        <h1>A book read alone brings knowledge. <em>Read together, it may change a life.</em></h1>
-        <p class="page-lede">This is more than reading aloud. It is a journey of companionship, shared reflection and growth. Every session is free and online — all you need is a quiet half hour.</p>
+        <p data-edit="reading.1" class="eyebrow">Online Reading Together</p>
+        <h1 data-edit="reading.2">A book read alone brings knowledge. <em>Read together, it may change a life.</em></h1>
+        <p data-edit="reading.3" class="page-lede">This is more than reading aloud. It is a journey of companionship, shared reflection and growth. Every session is free and online — all you need is a quiet half hour.</p>
         <a href="#sessions" class="btn btn-primary">See upcoming sessions</a>
       </div>
       <div class="growth-visual" aria-hidden="true">
@@ -49,16 +49,16 @@
   <section class="sessions" id="sessions">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Upcoming sessions</p>
-        <h2>Join us this week</h2>
-        <p class="section-sub">All times are UK time. Online sign-up is moving to this new site and will open soon.</p>
+        <p data-edit="reading.4" class="eyebrow">Upcoming sessions</p>
+        <h2 data-edit="reading.5">Join us this week</h2>
+        <p data-edit="reading.6" class="section-sub">All times are UK time. Online sign-up is moving to this new site and will open soon.</p>
       </header>
       <div class="session-list" id="session-list"></div>
       <div class="group-card">
         <div>
-          <p class="session-kind">Group messages</p>
-          <h3>Reading <em>Zhuan Falun</em> (2018 English Edition)</h3>
-          <p>A public group for readers to share reflections between sessions.</p>
+          <p data-edit="reading.7" class="session-kind">Group messages</p>
+          <h3 data-edit="reading.8">Reading <em>Zhuan Falun</em> (2018 English Edition)</h3>
+          <p data-edit="reading.9">A public group for readers to share reflections between sessions.</p>
         </div>
         <span class="btn btn-soon" aria-disabled="true">Group opening soon</span>
       </div>
@@ -68,13 +68,13 @@
   <section class="how">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Three simple steps</h2>
+        <p data-edit="reading.10" class="eyebrow">How it works</p>
+        <h2 data-edit="reading.11">Three simple steps</h2>
       </header>
       <ol class="steps">
-        <li><span class="step-n">1</span><h3>Choose a session</h3><p>Morning or evening, reading or exercises — pick whatever fits your week.</p></li>
-        <li><span class="step-n">2</span><h3>Sign up</h3><p>Register for the session — it’s free — and you’ll receive the link to join.</p></li>
-        <li><span class="step-n">3</span><h3>Read together</h3><p>Take turns reading aloud, share what stood out, and grow alongside others.</p></li>
+        <li><span class="step-n">1</span><h3 data-edit="reading.12">Choose a session</h3><p data-edit="reading.13">Morning or evening, reading or exercises — pick whatever fits your week.</p></li>
+        <li><span class="step-n">2</span><h3 data-edit="reading.14">Sign up</h3><p data-edit="reading.15">Register for the session — it’s free — and you’ll receive the link to join.</p></li>
+        <li><span class="step-n">3</span><h3 data-edit="reading.16">Read together</h3><p data-edit="reading.17">Take turns reading aloud, share what stood out, and grow alongside others.</p></li>
       </ol>
     </div>
   </section>
@@ -83,8 +83,8 @@
     <div class="wrap">
       <header class="section-head section-head-row">
         <div>
-          <p class="eyebrow">Begin the journey</p>
-          <h2>Inner growth reflections</h2>
+          <p data-edit="reading.18" class="eyebrow">Begin the journey</p>
+          <h2 data-edit="reading.19">Inner growth reflections</h2>
         </div>
         <a href="works.html?c=growth" class="link-arrow">See all</a>
       </header>
@@ -97,7 +97,7 @@
 
 <script src="data.js?v=2"></script>
 <script src="i18n.js?v=2"></script>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 <script>
   // Weekly sessions. Times are UK local time; the next date is worked out each time the page loads.
   (function () {

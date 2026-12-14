@@ -222,6 +222,22 @@
     'ed.no_reports': ['No reported comments.', '暂无被举报的评论。'],
     'ed.dismiss': ['Keep it', '保留'],
     'ed.reports': ['{n} reports', '{n} 次举报'],
+    'edit.on': ['✎ Edit site', '✎ 编辑网站'],
+    'edit.off': ['✓ Done editing', '✓ 完成编辑'],
+    'edit.hint': ['Click any text to change it. Changes save when you click away. Clear a text to put the original back.', '点击任意文字即可修改，点击别处即自动保存。清空文字即恢复原文。'],
+    'edit.saving': ['Saving…', '正在保存…'],
+    'edit.saved': ['Saved', '已保存'],
+    'edit.reset': ['Original text put back', '已恢复原文'],
+    'edit.history': ['History', '修改记录'],
+    'edit.lang': ['Editing the English page', '正在编辑中文页面'],
+    'ed.text_h': ['Site text changes', '网站文字修改记录'],
+    'ed.text_lede': ['Every change made with “Edit site”. Put back undoes one change.', '用“编辑网站”所做的每一处修改。“恢复”可撤销该修改。'],
+    'ed.text_none': ['No text has been changed yet.', '还没有修改过文字。'],
+    'ed.put_back': ['Put back', '恢复'],
+    'ed.builtin': ['(original text)', '（原文）'],
+    'err.bad_text': ['That text can’t be saved.', '无法保存该文字。'],
+    'err.too_long': ['That text is too long.', '文字过长。'],
+    'err.editors_only': ['Only editors can do that.', '仅编辑可以执行此操作。'],
     'ed.only': ['This page is for editors.', '此页面仅供编辑使用。'],
     'ed.submitted': ['Submitted {date}', '提交于 {date}'],
 
@@ -255,9 +271,17 @@
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'
   document.documentElement.dataset.lang = lang
 
+  // Text editors have retyped ("Edit site"), per key and language. Kept in localStorage so pages
+  // show it at once, then refreshed from the server.
+  let OV = {}
+  try { OV = JSON.parse(localStorage.getItem('site_text') || '{}') || {} } catch (e) {}
+  const ov = (key) => { const v = OV[key] && OV[key][lang]; return typeof v === 'string' ? v : null }
+  const ORIG = new WeakMap() // built-in HTML of [data-edit] elements
+
   const t = (key, vars) => {
     const v = STR[key]
-    let s = v ? v[i] : key
+    const o = ov(key)
+    let s = o !== null ? o : v ? v[i] : key
     if (vars) for (const k in vars) s = s.split(`{${k}}`).join(vars[k])
     return s
   }
@@ -266,6 +290,36 @@
     root.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml) })
     root.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh) })
     root.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)) })
+    root.querySelectorAll('[data-edit]').forEach((el) => {
+      if (!ORIG.has(el)) ORIG.set(el, el.innerHTML)
+      const o = ov(el.dataset.edit)
+      const want = o !== null ? o : ORIG.get(el)
+      if (el.innerHTML !== want) el.innerHTML = want
+    })
+  }
+  // Replace the edited texts and show them (value null = back to the built-in text)
+  const setText = (key, value) => {
+    OV = { ...OV, [key]: { ...(OV[key] || {}), [lang]: value } }
+    if (value === null) delete OV[key][lang]
+    try { localStorage.setItem('site_text', JSON.stringify(OV)) } catch (e) {}
+    const sel = `[data-i18n="${key}"],[data-i18n-html="${key}"],[data-edit="${key}"]`
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.dataset.edit) { const o = ov(key); el.innerHTML = o !== null ? o : ORIG.get(el) ?? el.innerHTML }
+      else if (el.dataset.i18n) el.textContent = t(key)
+      else el.innerHTML = t(key)
+    })
+  }
+  const original = (el) => (el.dataset.edit ? ORIG.get(el) : el.dataset.i18n ? (STR[el.dataset.i18n] || [])[i] : (STR[el.dataset.i18nHtml] || [])[i])
+  if (window.fetch) {
+    fetch('/api/text', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !d.text) return
+      const fresh = JSON.stringify(d.text)
+      if (fresh === JSON.stringify(OV)) return
+      OV = d.text
+      try { localStorage.setItem('site_text', fresh) } catch (e) {}
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => apply())
+      else apply()
+    }).catch(() => {})
   }
   const setLang = (l) => {
     try { localStorage.setItem('lang', l) } catch (e) {}
@@ -278,5 +332,5 @@
     const d = new Date(String(iso).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? '' : 'Z'))
     return d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   }
-  window.I18N = { lang, t, apply, setLang, date }
+  window.I18N = { lang, t, apply, setLang, date, setText, original }
 })()

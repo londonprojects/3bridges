@@ -35,7 +35,7 @@
   // 404 pages can be served at any depth, so resolve assets from the site root.
   document.write('<base href="' + (/\.github\.io$/.test(location.hostname) ? '/3bridges/' : '/') + '">');
 </script>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=12">
 <link rel="stylesheet" href="pages.css?v=3">
 <link rel="stylesheet" href="community.css?v=1">
 <script>
@@ -57,9 +57,9 @@
 <main>
   <section class="page-hero page-hero-center not-found-page">
     <div class="wrap">
-      <p class="eyebrow">Page not found</p>
-      <h1>This path has <em>moved on.</em></h1>
-      <p class="page-lede">The page you were looking for isn’t here any more — but there’s plenty to explore.</p>
+      <p data-edit="404.1" class="eyebrow">Page not found</p>
+      <h1 data-edit="404.2">This path has <em>moved on.</em></h1>
+      <p data-edit="404.3" class="page-lede">The page you were looking for isn’t here any more — but there’s plenty to explore.</p>
       <div class="hero-actions" style="justify-content:center">
         <a class="btn btn-primary" href="index.html">Go to the homepage</a>
         <a class="btn btn-outline" href="works.html">Browse our works</a>
@@ -70,6 +70,6 @@
 <div id="site-footer"></div>
 <script src="data.js?v=2"></script>
 <script src="i18n.js?v=2"></script>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

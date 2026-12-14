@@ -147,3 +147,33 @@ describe('comments', () => {
     expect((await a.post('/api/comments', { target: 'nonsense', body: 'hi' })).status).toBe(400)
   })
 })
+
+describe('edit site text', () => {
+  it('lets editors retype text, cleans markup, and keeps a history to put it back', async () => {
+    const reader = client(); await reader.signIn('reader-text@example.com')
+    expect((await reader.put('/api/editor/text', { key: 'home.h1', lang: 'en', value: 'Hi' })).status).toBe(403)
+
+    const ed = client(); await ed.signIn('editor@example.com')
+    expect((await ed.put('/api/editor/text', { key: 'home.h1', lang: 'en', value: 'Pause. Breathe.' })).status).toBe(200)
+    const html = await ed.put('/api/editor/text', {
+      key: 'privacy.3', lang: 'zh', html: true,
+      value: '<b class="x">Hi</b> <a href="javascript:alert(1)" onclick="x()">bad</a> <a href="terms.html">ok</a><script>alert(1)</script><div style="color:red">text</div><span class="num">01</span>',
+    })
+    expect(html.data.value).toBe('<b class="x">Hi</b> <a>bad</a> <a href="terms.html">ok</a>text<span class="num">01</span>')
+    expect((await ed.put('/api/editor/text', { key: 'Bad Key!', lang: 'en', value: 'x' })).status).toBe(400)
+    expect((await ed.put('/api/editor/text', { key: 'home.h1', lang: 'fr', value: 'x' })).status).toBe(400)
+
+    const all = await reader.get('/api/text')
+    expect(all.data.text['home.h1']).toEqual({ en: 'Pause. Breathe.' })
+    expect(all.data.text['privacy.3'].zh).toContain('terms.html')
+
+    // Empty puts the built-in text back; history can undo that
+    await ed.put('/api/editor/text', { key: 'home.h1', lang: 'en', value: '' })
+    expect((await reader.get('/api/text')).data.text['home.h1']).toBeUndefined()
+    expect((await reader.get('/api/editor/text/history')).status).toBe(403)
+    const h = (await ed.get('/api/editor/text/history')).data.history
+    expect(h[0]).toMatchObject({ key: 'home.h1', before: 'Pause. Breathe.', after: null })
+    await ed.post(`/api/editor/text/history/${h[0].id}/restore`)
+    expect((await reader.get('/api/text')).data.text['home.h1']).toEqual({ en: 'Pause. Breathe.' })
+  })
+})
