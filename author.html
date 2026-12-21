@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Author — Three Bridges</title>
-<meta name="description" content="An author on Three Bridges and their published works.">
+<title>Community Author and Their Works — Three Bridges</title>
+<meta name="description" content="Meet an author from the Three Bridges community and read their published essays, stories, poems and reflections, each one reviewed by our editors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,14 +36,14 @@
 <div id="site-footer"></div>
 
 <script src="i18n.js?v=3"></script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 <script>
 (function () {
-  const { api, t, T, esc, workCard, renderBody } = window.SITE;
+  const { setSeo, api, t, T, esc, workCard, renderBody } = window.SITE;
   T.apply();
   const slug = new URLSearchParams(location.search).get('u') || '';
   api('/authors/' + encodeURIComponent(slug)).then(({ author, works }) => {
-    document.title = author.name + ' — Three Bridges';
+    setSeo({ title: author.name, desc: author.bio, path: '/author?u=' + encodeURIComponent(slug) });
     document.getElementById('author').innerHTML = `<p class="eyebrow">${esc(t('author.since', { date: T.date(author.since) }))}</p>
       <h1>${esc(author.name)}</h1>${author.bio ? `<div class="page-lede">${renderBody(author.bio)}</div>` : ''}`;
     document.getElementById('grid').innerHTML = works.map((w) => workCard(w, { noAuthor: true })).join('');

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "test": "vitest run",
+    "sitemap": "node scripts/build-sitemap.js",
     "db:migrate:local": "wrangler d1 migrations apply 3bridges --local",
     "db:migrate:remote": "wrangler d1 migrations apply 3bridges --remote",
     "deploy": "wrangler d1 migrations apply 3bridges --remote && wrangler deploy"

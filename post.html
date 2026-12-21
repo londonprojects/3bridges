@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FTL — For Truth &amp; Life</title>
+<title>Videos, Stories and Books to Reflect On — Three Bridges</title>
+<meta name="description" content="A video, story, book or article by Fang Tianliang on Three Bridges, with reflections on history, health, inner growth and modern civilisation to discuss.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -45,7 +46,7 @@
 
 <script src="data.js?v=2"></script>
 <script src="i18n.js?v=3"></script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 <script>
 (function () {
   const { esc, clean, data, catName, readMeta, thumb, card } = window.SITE;
@@ -67,7 +68,8 @@
   const cbox = document.getElementById('comments');
   cbox.hidden = false;
   window.SITE.comments(cbox, 'post:' + p.slug);
-  document.title = title + ' — Three Bridges';
+  // Same address as in sitemap.xml (scripts/build-sitemap.js)
+  window.SITE.setSeo({ title, desc: p.desc, path: '/post?p=' + encodeURIComponent(dec(p.slug)) });
   const primary = ['watch', 'stories', 'books', 'health', 'growth'].find((c) => p.cats.includes(c)) || p.cats[0];
   if (primary === 'health') {
     document.querySelectorAll('.nav a').forEach((a) => a.removeAttribute('aria-current'));
