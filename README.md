@@ -21,4 +21,8 @@ python3 -m http.server 4173
 ```bash
 python3 -I scripts/scrape.py data.js
 ```
+Then rebuild the sitemap, which lists the public pages and every post in `data.js`:
+```bash
+npm run sitemap
+```
 Images and videos are still loaded from Wix.

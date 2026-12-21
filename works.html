@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fang Tianliang’s Works — Three Bridges</title>
-<meta name="description" content="Videos, stories, books, health and inner growth from Fang Tianliang.">
+<title>Fang Tianliang’s Videos, Stories and Books — Three Bridges</title>
+<meta name="description" content="Watch videos, listen to stories and read books by Fang Tianliang on history, health, inner growth and civilisation, all in one place on Three Bridges.">
+<link rel="canonical" href="https://3bridges.org.uk/works">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -251,7 +252,7 @@
 
 <script src="data.js?v=2"></script>
 <script src="i18n.js?v=3"></script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 <script>
 (function () {
   const { esc, data, card } = window.SITE;
@@ -263,6 +264,7 @@
     growth:  { n: '05', t: 'One book. A circle of readers. <em>A shared journey.</em>', l: 'A book read alone can bring knowledge. Read together, it may change a life.' },
   };
   const MAIN = ['watch', 'stories', 'books', 'health', 'growth'];
+  const pageTitle = document.title;
   const params = new URLSearchParams(location.search);
   let cat = params.get('c') || 'all';
   let q = params.get('q') || '';
@@ -294,7 +296,7 @@
     const navLink = document.querySelector(`.nav a[href="${page === 'health' ? 'works.html?c=health' : 'works.html'}"]`);
     if (navLink) navLink.setAttribute('aria-current', 'page');
     const name = cat === 'all' ? 'Our Works' : window.SITE.catName(cat);
-    document.title = name + ' — Three Bridges';
+    document.title = cat === 'all' ? pageTitle : name + ' — Three Bridges';
     document.getElementById('hero').classList.toggle('page-hero-dark', cat === 'stories');
     if (i) {
       document.getElementById('hero-eyebrow').innerHTML = `<span class="num">${i.n}</span> ${esc(name)}`;

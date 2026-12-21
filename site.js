@@ -236,6 +236,19 @@
     });
   }
 
-  window.SITE = { esc, clean, niceTitle, fmtDate, data, catName, kind, readMeta, thumb, postUrl, card, reveal, t, T, api, me, workCard, workUrl, authorUrl, renderBody, comments, commentsLabel };
+  // Pages that show one item from the address (a post, work or author) set their own search details once it is known
+  const ORIGIN = 'https://3bridges.org.uk';
+  const setSeo = ({ title, desc, path }) => {
+    document.title = title + ' — Three Bridges';
+    desc = clean(desc);
+    if (desc.length > 160) desc = desc.slice(0, 160).replace(/\s+\S*$/, '') + '…';
+    const m = document.querySelector('meta[name="description"]');
+    if (m && desc) m.content = desc;
+    const l = document.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));
+    l.rel = 'canonical';
+    l.href = ORIGIN + path;
+  };
+
+  window.SITE = { setSeo, esc, clean, niceTitle, fmtDate, data, catName, kind, readMeta, thumb, postUrl, card, reveal, t, T, api, me, workCard, workUrl, authorUrl, renderBody, comments, commentsLabel };
   document.addEventListener('DOMContentLoaded', () => reveal());
 })();
